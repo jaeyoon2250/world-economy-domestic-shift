@@ -1,0 +1,3572 @@
+<!DOCTYPE html>
+<html>
+<head>
+    
+    <meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+    <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.js"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/css/bootstrap.min.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.2.0/css/all.min.css"/>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/python-visualization/folium/folium/templates/leaflet.awesome.rotate.min.css"/>
+    
+            <meta name="viewport" content="width=device-width,
+                initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+            <style>
+                #map_301309964672725d1b90bb313cc5887d {
+                    position: relative;
+                    width: 100.0vw;
+                    height: 100.0vh;
+
+                    left: 0.0%;
+                    top: 0.0%;
+                }
+                .leaflet-container { font-size: 1rem; }
+            </style>
+
+            <style>html, body {
+                width: 100%;
+                height: 100%;
+                margin: 0;
+                padding: 0;
+            }
+            </style>
+
+            <style>/*
+ * Glyphicons Halflings -- the icon font used by folium's default Awesome Markers
+ * (Icon(prefix="glyphicon")). Extracted from Bootstrap 3's glyphicon rules only.
+ *
+ * folium previously loaded netdna's bootstrap-glyphicons.css, which despite its
+ * name ships a full Bootstrap-3 base stylesheet (normalize reset + global `body`
+ * rules) that leaked onto the host page (GH-1820). This file provides just the
+ * @font-face and .glyphicon/.glyphicon-* rules needed for the markers, with no
+ * page-wide side effects. Font files are served from jsDelivr.
+ */
+@font-face{font-family:'Glyphicons Halflings';src:url('https://cdn.jsdelivr.net/npm/bootstrap@3.3.7/fonts/glyphicons-halflings-regular.eot');src:url('https://cdn.jsdelivr.net/npm/bootstrap@3.3.7/fonts/glyphicons-halflings-regular.eot?#iefix') format('embedded-opentype'),url('https://cdn.jsdelivr.net/npm/bootstrap@3.3.7/fonts/glyphicons-halflings-regular.woff') format('woff'),url('https://cdn.jsdelivr.net/npm/bootstrap@3.3.7/fonts/glyphicons-halflings-regular.ttf') format('truetype'),url('https://cdn.jsdelivr.net/npm/bootstrap@3.3.7/fonts/glyphicons-halflings-regular.svg#glyphicons-halflingsregular') format('svg');}.glyphicon{position:relative;top:1px;display:inline-block;font-family:'Glyphicons Halflings';font-style:normal;font-weight:normal;line-height:1;-webkit-font-smoothing:antialiased;}
+.glyphicon-asterisk:before{content:"\2a";}
+.glyphicon-plus:before{content:"\2b";}
+.glyphicon-euro:before{content:"\20ac";}
+.glyphicon-minus:before{content:"\2212";}
+.glyphicon-cloud:before{content:"\2601";}
+.glyphicon-envelope:before{content:"\2709";}
+.glyphicon-pencil:before{content:"\270f";}
+.glyphicon-glass:before{content:"\e001";}
+.glyphicon-music:before{content:"\e002";}
+.glyphicon-search:before{content:"\e003";}
+.glyphicon-heart:before{content:"\e005";}
+.glyphicon-star:before{content:"\e006";}
+.glyphicon-star-empty:before{content:"\e007";}
+.glyphicon-user:before{content:"\e008";}
+.glyphicon-film:before{content:"\e009";}
+.glyphicon-th-large:before{content:"\e010";}
+.glyphicon-th:before{content:"\e011";}
+.glyphicon-th-list:before{content:"\e012";}
+.glyphicon-ok:before{content:"\e013";}
+.glyphicon-remove:before{content:"\e014";}
+.glyphicon-zoom-in:before{content:"\e015";}
+.glyphicon-zoom-out:before{content:"\e016";}
+.glyphicon-off:before{content:"\e017";}
+.glyphicon-signal:before{content:"\e018";}
+.glyphicon-cog:before{content:"\e019";}
+.glyphicon-trash:before{content:"\e020";}
+.glyphicon-home:before{content:"\e021";}
+.glyphicon-file:before{content:"\e022";}
+.glyphicon-time:before{content:"\e023";}
+.glyphicon-road:before{content:"\e024";}
+.glyphicon-download-alt:before{content:"\e025";}
+.glyphicon-download:before{content:"\e026";}
+.glyphicon-upload:before{content:"\e027";}
+.glyphicon-inbox:before{content:"\e028";}
+.glyphicon-play-circle:before{content:"\e029";}
+.glyphicon-repeat:before{content:"\e030";}
+.glyphicon-refresh:before{content:"\e031";}
+.glyphicon-list-alt:before{content:"\e032";}
+.glyphicon-flag:before{content:"\e034";}
+.glyphicon-headphones:before{content:"\e035";}
+.glyphicon-volume-off:before{content:"\e036";}
+.glyphicon-volume-down:before{content:"\e037";}
+.glyphicon-volume-up:before{content:"\e038";}
+.glyphicon-qrcode:before{content:"\e039";}
+.glyphicon-barcode:before{content:"\e040";}
+.glyphicon-tag:before{content:"\e041";}
+.glyphicon-tags:before{content:"\e042";}
+.glyphicon-book:before{content:"\e043";}
+.glyphicon-print:before{content:"\e045";}
+.glyphicon-font:before{content:"\e047";}
+.glyphicon-bold:before{content:"\e048";}
+.glyphicon-italic:before{content:"\e049";}
+.glyphicon-text-height:before{content:"\e050";}
+.glyphicon-text-width:before{content:"\e051";}
+.glyphicon-align-left:before{content:"\e052";}
+.glyphicon-align-center:before{content:"\e053";}
+.glyphicon-align-right:before{content:"\e054";}
+.glyphicon-align-justify:before{content:"\e055";}
+.glyphicon-list:before{content:"\e056";}
+.glyphicon-indent-left:before{content:"\e057";}
+.glyphicon-indent-right:before{content:"\e058";}
+.glyphicon-facetime-video:before{content:"\e059";}
+.glyphicon-picture:before{content:"\e060";}
+.glyphicon-map-marker:before{content:"\e062";}
+.glyphicon-adjust:before{content:"\e063";}
+.glyphicon-tint:before{content:"\e064";}
+.glyphicon-edit:before{content:"\e065";}
+.glyphicon-share:before{content:"\e066";}
+.glyphicon-check:before{content:"\e067";}
+.glyphicon-move:before{content:"\e068";}
+.glyphicon-step-backward:before{content:"\e069";}
+.glyphicon-fast-backward:before{content:"\e070";}
+.glyphicon-backward:before{content:"\e071";}
+.glyphicon-play:before{content:"\e072";}
+.glyphicon-pause:before{content:"\e073";}
+.glyphicon-stop:before{content:"\e074";}
+.glyphicon-forward:before{content:"\e075";}
+.glyphicon-fast-forward:before{content:"\e076";}
+.glyphicon-step-forward:before{content:"\e077";}
+.glyphicon-eject:before{content:"\e078";}
+.glyphicon-chevron-left:before{content:"\e079";}
+.glyphicon-chevron-right:before{content:"\e080";}
+.glyphicon-plus-sign:before{content:"\e081";}
+.glyphicon-minus-sign:before{content:"\e082";}
+.glyphicon-remove-sign:before{content:"\e083";}
+.glyphicon-ok-sign:before{content:"\e084";}
+.glyphicon-question-sign:before{content:"\e085";}
+.glyphicon-info-sign:before{content:"\e086";}
+.glyphicon-screenshot:before{content:"\e087";}
+.glyphicon-remove-circle:before{content:"\e088";}
+.glyphicon-ok-circle:before{content:"\e089";}
+.glyphicon-ban-circle:before{content:"\e090";}
+.glyphicon-arrow-left:before{content:"\e091";}
+.glyphicon-arrow-right:before{content:"\e092";}
+.glyphicon-arrow-up:before{content:"\e093";}
+.glyphicon-arrow-down:before{content:"\e094";}
+.glyphicon-share-alt:before{content:"\e095";}
+.glyphicon-resize-full:before{content:"\e096";}
+.glyphicon-resize-small:before{content:"\e097";}
+.glyphicon-exclamation-sign:before{content:"\e101";}
+.glyphicon-gift:before{content:"\e102";}
+.glyphicon-leaf:before{content:"\e103";}
+.glyphicon-eye-open:before{content:"\e105";}
+.glyphicon-eye-close:before{content:"\e106";}
+.glyphicon-warning-sign:before{content:"\e107";}
+.glyphicon-plane:before{content:"\e108";}
+.glyphicon-random:before{content:"\e110";}
+.glyphicon-comment:before{content:"\e111";}
+.glyphicon-magnet:before{content:"\e112";}
+.glyphicon-chevron-up:before{content:"\e113";}
+.glyphicon-chevron-down:before{content:"\e114";}
+.glyphicon-retweet:before{content:"\e115";}
+.glyphicon-shopping-cart:before{content:"\e116";}
+.glyphicon-folder-close:before{content:"\e117";}
+.glyphicon-folder-open:before{content:"\e118";}
+.glyphicon-resize-vertical:before{content:"\e119";}
+.glyphicon-resize-horizontal:before{content:"\e120";}
+.glyphicon-hdd:before{content:"\e121";}
+.glyphicon-bullhorn:before{content:"\e122";}
+.glyphicon-certificate:before{content:"\e124";}
+.glyphicon-thumbs-up:before{content:"\e125";}
+.glyphicon-thumbs-down:before{content:"\e126";}
+.glyphicon-hand-right:before{content:"\e127";}
+.glyphicon-hand-left:before{content:"\e128";}
+.glyphicon-hand-up:before{content:"\e129";}
+.glyphicon-hand-down:before{content:"\e130";}
+.glyphicon-circle-arrow-right:before{content:"\e131";}
+.glyphicon-circle-arrow-left:before{content:"\e132";}
+.glyphicon-circle-arrow-up:before{content:"\e133";}
+.glyphicon-circle-arrow-down:before{content:"\e134";}
+.glyphicon-globe:before{content:"\e135";}
+.glyphicon-tasks:before{content:"\e137";}
+.glyphicon-filter:before{content:"\e138";}
+.glyphicon-fullscreen:before{content:"\e140";}
+.glyphicon-dashboard:before{content:"\e141";}
+.glyphicon-heart-empty:before{content:"\e143";}
+.glyphicon-link:before{content:"\e144";}
+.glyphicon-phone:before{content:"\e145";}
+.glyphicon-usd:before{content:"\e148";}
+.glyphicon-gbp:before{content:"\e149";}
+.glyphicon-sort:before{content:"\e150";}
+.glyphicon-sort-by-alphabet:before{content:"\e151";}
+.glyphicon-sort-by-alphabet-alt:before{content:"\e152";}
+.glyphicon-sort-by-order:before{content:"\e153";}
+.glyphicon-sort-by-order-alt:before{content:"\e154";}
+.glyphicon-sort-by-attributes:before{content:"\e155";}
+.glyphicon-sort-by-attributes-alt:before{content:"\e156";}
+.glyphicon-unchecked:before{content:"\e157";}
+.glyphicon-expand:before{content:"\e158";}
+.glyphicon-collapse-down:before{content:"\e159";}
+.glyphicon-collapse-up:before{content:"\e160";}
+.glyphicon-log-in:before{content:"\e161";}
+.glyphicon-flash:before{content:"\e162";}
+.glyphicon-log-out:before{content:"\e163";}
+.glyphicon-new-window:before{content:"\e164";}
+.glyphicon-record:before{content:"\e165";}
+.glyphicon-save:before{content:"\e166";}
+.glyphicon-open:before{content:"\e167";}
+.glyphicon-saved:before{content:"\e168";}
+.glyphicon-import:before{content:"\e169";}
+.glyphicon-export:before{content:"\e170";}
+.glyphicon-send:before{content:"\e171";}
+.glyphicon-floppy-disk:before{content:"\e172";}
+.glyphicon-floppy-saved:before{content:"\e173";}
+.glyphicon-floppy-remove:before{content:"\e174";}
+.glyphicon-floppy-save:before{content:"\e175";}
+.glyphicon-floppy-open:before{content:"\e176";}
+.glyphicon-credit-card:before{content:"\e177";}
+.glyphicon-transfer:before{content:"\e178";}
+.glyphicon-cutlery:before{content:"\e179";}
+.glyphicon-header:before{content:"\e180";}
+.glyphicon-compressed:before{content:"\e181";}
+.glyphicon-earphone:before{content:"\e182";}
+.glyphicon-phone-alt:before{content:"\e183";}
+.glyphicon-tower:before{content:"\e184";}
+.glyphicon-stats:before{content:"\e185";}
+.glyphicon-sd-video:before{content:"\e186";}
+.glyphicon-hd-video:before{content:"\e187";}
+.glyphicon-subtitles:before{content:"\e188";}
+.glyphicon-sound-stereo:before{content:"\e189";}
+.glyphicon-sound-dolby:before{content:"\e190";}
+.glyphicon-sound-5-1:before{content:"\e191";}
+.glyphicon-sound-6-1:before{content:"\e192";}
+.glyphicon-sound-7-1:before{content:"\e193";}
+.glyphicon-copyright-mark:before{content:"\e194";}
+.glyphicon-registration-mark:before{content:"\e195";}
+.glyphicon-cloud-download:before{content:"\e197";}
+.glyphicon-cloud-upload:before{content:"\e198";}
+.glyphicon-tree-conifer:before{content:"\e199";}
+.glyphicon-tree-deciduous:before{content:"\e200";}
+.glyphicon-briefcase:before{content:"\1f4bc";}
+.glyphicon-calendar:before{content:"\1f4c5";}
+.glyphicon-pushpin:before{content:"\1f4cc";}
+.glyphicon-paperclip:before{content:"\1f4ce";}
+.glyphicon-camera:before{content:"\1f4f7";}
+.glyphicon-lock:before{content:"\1f512";}
+.glyphicon-bell:before{content:"\1f514";}
+.glyphicon-bookmark:before{content:"\1f516";}
+.glyphicon-fire:before{content:"\1f525";}
+.glyphicon-wrench:before{content:"\1f527";}
+</style>
+
+            <script>
+                L_NO_TOUCH = false;
+                L_DISABLE_3D = false;
+            </script>
+
+        
+</head>
+<body>
+    
+    <div style='position:fixed;bottom:30px;left:30px;z-index:999;background:white;padding:8px 12px;border:1px solid #ccc;font-size:13px'><b>군집</b><div><span style='color:#2a78b5'>●</span> 고수출·수출↑·소비↓</div><div><span style='color:#e8833a'>●</span> 고수출·수출↓·소비↑</div><div><span style='color:#3a9d5d'>●</span> 저수출·수출↑·소비↓</div><div><span style='color:#9fb0c4'>●</span> 저수출·수출유지·소비유지</div></div>
+    
+            <div class="folium-map" id="map_301309964672725d1b90bb313cc5887d" ></div>
+        
+</body>
+<script>
+    
+    
+            var map_301309964672725d1b90bb313cc5887d = L.map(
+                "map_301309964672725d1b90bb313cc5887d",
+                {
+                    center: [20.0, 10.0],
+                    crs: L.CRS.EPSG3857,
+                    ...{
+  "zoom": 2,
+  "zoomControl": true,
+  "preferCanvas": false,
+}
+
+                }
+            );
+
+            
+
+        
+    
+            var tile_layer_1bb81c87b2333fa71337c94a6a977cc2 = L.tileLayer(
+                "https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Base/MapServer/tile/{z}/{y}/{x}",
+                {
+  "minZoom": 0,
+  "maxZoom": 18,
+  "maxNativeZoom": 18,
+  "noWrap": false,
+  "attribution": "Tiles \u0026copy; Esri \u0026mdash; Esri, DeLorme, NAVTEQ",
+  "subdomains": "abc",
+  "detectRetina": false,
+  "tms": false,
+  "opacity": 1,
+}
+
+            );
+        
+    
+            tile_layer_1bb81c87b2333fa71337c94a6a977cc2.addTo(map_301309964672725d1b90bb313cc5887d);
+        
+    
+            var circle_marker_36b3133b1b9ddfc9e9bdcaf00a0aba37 = L.circleMarker(
+                [12.5167, -70.0167],
+                {"bubblingMouseEvents": true, "color": "#e8833a", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#e8833a", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(map_301309964672725d1b90bb313cc5887d);
+        
+    
+        var popup_d62dad9130748da2caacb64921378522 = L.popup({
+  "maxWidth": 220,
+});
+
+        
+            
+                var html_f07ed42da72601c7d4457ff4b11efaee = $(`<div id="html_f07ed42da72601c7d4457ff4b11efaee" style="width: 100.0%; height: 100.0%;"><b>Aruba</b><br>고수출·수출↓·소비↑<br>수출비중 변화 +2.5%p<br>민간소비 변화 +5.1%p</div>`)[0];
+                popup_d62dad9130748da2caacb64921378522.setContent(html_f07ed42da72601c7d4457ff4b11efaee);
+            
+        
+
+        circle_marker_36b3133b1b9ddfc9e9bdcaf00a0aba37.bindPopup(popup_d62dad9130748da2caacb64921378522)
+        ;
+
+        
+    
+    
+            var circle_marker_49d0861f9d91283aa4781dc4b9adf469 = L.circleMarker(
+                [-8.81155, 13.242],
+                {"bubblingMouseEvents": true, "color": "#e8833a", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#e8833a", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(map_301309964672725d1b90bb313cc5887d);
+        
+    
+        var popup_85ea1a1dc8090777ba4984f2d8bd6153 = L.popup({
+  "maxWidth": 220,
+});
+
+        
+            
+                var html_86a309a693e55cc84e5d09abf5f3a345 = $(`<div id="html_86a309a693e55cc84e5d09abf5f3a345" style="width: 100.0%; height: 100.0%;"><b>Angola</b><br>고수출·수출↓·소비↑<br>수출비중 변화 -20.1%p<br>민간소비 변화 +15.6%p</div>`)[0];
+                popup_85ea1a1dc8090777ba4984f2d8bd6153.setContent(html_86a309a693e55cc84e5d09abf5f3a345);
+            
+        
+
+        circle_marker_49d0861f9d91283aa4781dc4b9adf469.bindPopup(popup_85ea1a1dc8090777ba4984f2d8bd6153)
+        ;
+
+        
+    
+    
+            var circle_marker_ae17484927f952444c03307ef4e892ad = L.circleMarker(
+                [41.3317, 19.8172],
+                {"bubblingMouseEvents": true, "color": "#9fb0c4", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#9fb0c4", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(map_301309964672725d1b90bb313cc5887d);
+        
+    
+        var popup_092b4f9da54aabe45f644dffba30a8aa = L.popup({
+  "maxWidth": 220,
+});
+
+        
+            
+                var html_06d39c46cddcb36df9f2d2fae1c0e117 = $(`<div id="html_06d39c46cddcb36df9f2d2fae1c0e117" style="width: 100.0%; height: 100.0%;"><b>Albania</b><br>저수출·수출유지·소비유지<br>수출비중 변화 +9.4%p<br>민간소비 변화 -2.4%p</div>`)[0];
+                popup_092b4f9da54aabe45f644dffba30a8aa.setContent(html_06d39c46cddcb36df9f2d2fae1c0e117);
+            
+        
+
+        circle_marker_ae17484927f952444c03307ef4e892ad.bindPopup(popup_092b4f9da54aabe45f644dffba30a8aa)
+        ;
+
+        
+    
+    
+            var circle_marker_76a023b8acf999373b3cff0ae9c838f1 = L.circleMarker(
+                [24.4764, 54.3705],
+                {"bubblingMouseEvents": true, "color": "#2a78b5", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2a78b5", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(map_301309964672725d1b90bb313cc5887d);
+        
+    
+        var popup_d401d5ac5c3f38e6f9524d7edd4bc69b = L.popup({
+  "maxWidth": 220,
+});
+
+        
+            
+                var html_3ea7512c818b309c9df8d00d813e2eec = $(`<div id="html_3ea7512c818b309c9df8d00d813e2eec" style="width: 100.0%; height: 100.0%;"><b>United Arab Emirates</b><br>고수출·수출↑·소비↓<br>수출비중 변화 +38.1%p<br>민간소비 변화 -18.1%p</div>`)[0];
+                popup_d401d5ac5c3f38e6f9524d7edd4bc69b.setContent(html_3ea7512c818b309c9df8d00d813e2eec);
+            
+        
+
+        circle_marker_76a023b8acf999373b3cff0ae9c838f1.bindPopup(popup_d401d5ac5c3f38e6f9524d7edd4bc69b)
+        ;
+
+        
+    
+    
+            var circle_marker_8f653910d28e1777e110359197bcf88e = L.circleMarker(
+                [-34.6118, -58.4173],
+                {"bubblingMouseEvents": true, "color": "#9fb0c4", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#9fb0c4", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(map_301309964672725d1b90bb313cc5887d);
+        
+    
+        var popup_54f81824cb694c014fd425afeedaadd9 = L.popup({
+  "maxWidth": 220,
+});
+
+        
+            
+                var html_992c5e2036a8cd3b5717e7d2efee606b = $(`<div id="html_992c5e2036a8cd3b5717e7d2efee606b" style="width: 100.0%; height: 100.0%;"><b>Argentina</b><br>저수출·수출유지·소비유지<br>수출비중 변화 -6.2%p<br>민간소비 변화 +1.5%p</div>`)[0];
+                popup_54f81824cb694c014fd425afeedaadd9.setContent(html_992c5e2036a8cd3b5717e7d2efee606b);
+            
+        
+
+        circle_marker_8f653910d28e1777e110359197bcf88e.bindPopup(popup_54f81824cb694c014fd425afeedaadd9)
+        ;
+
+        
+    
+    
+            var circle_marker_066f11f34599c38a677148352e2f95c1 = L.circleMarker(
+                [40.1596, 44.509],
+                {"bubblingMouseEvents": true, "color": "#3a9d5d", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#3a9d5d", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(map_301309964672725d1b90bb313cc5887d);
+        
+    
+        var popup_dc02d33572bf192b2d04e1959bca503c = L.popup({
+  "maxWidth": 220,
+});
+
+        
+            
+                var html_24b28c7bb7faae9b27febbc2995d60fa = $(`<div id="html_24b28c7bb7faae9b27febbc2995d60fa" style="width: 100.0%; height: 100.0%;"><b>Armenia</b><br>저수출·수출↑·소비↓<br>수출비중 변화 +16.4%p<br>민간소비 변화 -12.5%p</div>`)[0];
+                popup_dc02d33572bf192b2d04e1959bca503c.setContent(html_24b28c7bb7faae9b27febbc2995d60fa);
+            
+        
+
+        circle_marker_066f11f34599c38a677148352e2f95c1.bindPopup(popup_dc02d33572bf192b2d04e1959bca503c)
+        ;
+
+        
+    
+    
+            var circle_marker_5f5ef7c445db85faf289b313f9dc5b6a = L.circleMarker(
+                [-35.282, 149.129],
+                {"bubblingMouseEvents": true, "color": "#9fb0c4", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#9fb0c4", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(map_301309964672725d1b90bb313cc5887d);
+        
+    
+        var popup_23188f896d083a3f9f26edf6c5111724 = L.popup({
+  "maxWidth": 220,
+});
+
+        
+            
+                var html_aa026559d0e7d4149ab3c9048060dcba = $(`<div id="html_aa026559d0e7d4149ab3c9048060dcba" style="width: 100.0%; height: 100.0%;"><b>Australia</b><br>저수출·수출유지·소비유지<br>수출비중 변화 +3.5%p<br>민간소비 변화 -3.9%p</div>`)[0];
+                popup_23188f896d083a3f9f26edf6c5111724.setContent(html_aa026559d0e7d4149ab3c9048060dcba);
+            
+        
+
+        circle_marker_5f5ef7c445db85faf289b313f9dc5b6a.bindPopup(popup_23188f896d083a3f9f26edf6c5111724)
+        ;
+
+        
+    
+    
+            var circle_marker_de2c1ecc8a996831c86de6f6bf104882 = L.circleMarker(
+                [48.2201, 16.3798],
+                {"bubblingMouseEvents": true, "color": "#2a78b5", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2a78b5", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(map_301309964672725d1b90bb313cc5887d);
+        
+    
+        var popup_deaf68c702c6004c3e7d45a0ad89836d = L.popup({
+  "maxWidth": 220,
+});
+
+        
+            
+                var html_ce6e22f7c202fb32de82e45c4a13e8da = $(`<div id="html_ce6e22f7c202fb32de82e45c4a13e8da" style="width: 100.0%; height: 100.0%;"><b>Austria</b><br>고수출·수출↑·소비↓<br>수출비중 변화 +8.4%p<br>민간소비 변화 -2.1%p</div>`)[0];
+                popup_deaf68c702c6004c3e7d45a0ad89836d.setContent(html_ce6e22f7c202fb32de82e45c4a13e8da);
+            
+        
+
+        circle_marker_de2c1ecc8a996831c86de6f6bf104882.bindPopup(popup_deaf68c702c6004c3e7d45a0ad89836d)
+        ;
+
+        
+    
+    
+            var circle_marker_36daa58796f2df31e0f4ae13e175b47e = L.circleMarker(
+                [40.3834, 49.8932],
+                {"bubblingMouseEvents": true, "color": "#e8833a", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#e8833a", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(map_301309964672725d1b90bb313cc5887d);
+        
+    
+        var popup_d2c79a69f99ab61053e807346d32bedd = L.popup({
+  "maxWidth": 220,
+});
+
+        
+            
+                var html_02d005f2802295c824630de26a4637e5 = $(`<div id="html_02d005f2802295c824630de26a4637e5" style="width: 100.0%; height: 100.0%;"><b>Azerbaijan</b><br>고수출·수출↓·소비↑<br>수출비중 변화 -2.9%p<br>민간소비 변화 +2.7%p</div>`)[0];
+                popup_d2c79a69f99ab61053e807346d32bedd.setContent(html_02d005f2802295c824630de26a4637e5);
+            
+        
+
+        circle_marker_36daa58796f2df31e0f4ae13e175b47e.bindPopup(popup_d2c79a69f99ab61053e807346d32bedd)
+        ;
+
+        
+    
+    
+            var circle_marker_badcde6895f8f56bfe2c9b3976150bec = L.circleMarker(
+                [50.8371, 4.36761],
+                {"bubblingMouseEvents": true, "color": "#2a78b5", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2a78b5", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(map_301309964672725d1b90bb313cc5887d);
+        
+    
+        var popup_b9887ba0b936a533af6864ebd67c0b53 = L.popup({
+  "maxWidth": 220,
+});
+
+        
+            
+                var html_47504b7420d29abc9e2b6d8c67d4a35a = $(`<div id="html_47504b7420d29abc9e2b6d8c67d4a35a" style="width: 100.0%; height: 100.0%;"><b>Belgium</b><br>고수출·수출↑·소비↓<br>수출비중 변화 +11.4%p<br>민간소비 변화 +0.7%p</div>`)[0];
+                popup_b9887ba0b936a533af6864ebd67c0b53.setContent(html_47504b7420d29abc9e2b6d8c67d4a35a);
+            
+        
+
+        circle_marker_badcde6895f8f56bfe2c9b3976150bec.bindPopup(popup_b9887ba0b936a533af6864ebd67c0b53)
+        ;
+
+        
+    
+    
+            var circle_marker_1800097bd71c5a24f0be678c85c1b129 = L.circleMarker(
+                [6.4779, 2.6323],
+                {"bubblingMouseEvents": true, "color": "#3a9d5d", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#3a9d5d", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(map_301309964672725d1b90bb313cc5887d);
+        
+    
+        var popup_dcd38fa275ab9a8d895fdce2c2da2bfb = L.popup({
+  "maxWidth": 220,
+});
+
+        
+            
+                var html_0a98c48d6dc7d1738f463eafccb24c71 = $(`<div id="html_0a98c48d6dc7d1738f463eafccb24c71" style="width: 100.0%; height: 100.0%;"><b>Benin</b><br>저수출·수출↑·소비↓<br>수출비중 변화 +4.7%p<br>민간소비 변화 -13.1%p</div>`)[0];
+                popup_dcd38fa275ab9a8d895fdce2c2da2bfb.setContent(html_0a98c48d6dc7d1738f463eafccb24c71);
+            
+        
+
+        circle_marker_1800097bd71c5a24f0be678c85c1b129.bindPopup(popup_dcd38fa275ab9a8d895fdce2c2da2bfb)
+        ;
+
+        
+    
+    
+            var circle_marker_fa5392e086978b494b8195ef4291f14f = L.circleMarker(
+                [12.3605, -1.53395],
+                {"bubblingMouseEvents": true, "color": "#3a9d5d", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#3a9d5d", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(map_301309964672725d1b90bb313cc5887d);
+        
+    
+        var popup_1ffc284f58ad8f53ec3f5c70431aa8c8 = L.popup({
+  "maxWidth": 220,
+});
+
+        
+            
+                var html_c5cd6ae6e060920e86bdf6ec432cf9bf = $(`<div id="html_c5cd6ae6e060920e86bdf6ec432cf9bf" style="width: 100.0%; height: 100.0%;"><b>Burkina Faso</b><br>저수출·수출↑·소비↓<br>수출비중 변화 +19.6%p<br>민간소비 변화 -19.6%p</div>`)[0];
+                popup_1ffc284f58ad8f53ec3f5c70431aa8c8.setContent(html_c5cd6ae6e060920e86bdf6ec432cf9bf);
+            
+        
+
+        circle_marker_fa5392e086978b494b8195ef4291f14f.bindPopup(popup_1ffc284f58ad8f53ec3f5c70431aa8c8)
+        ;
+
+        
+    
+    
+            var circle_marker_1baeed3cabd9825d8969fea17c18e494 = L.circleMarker(
+                [23.7055, 90.4113],
+                {"bubblingMouseEvents": true, "color": "#9fb0c4", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#9fb0c4", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(map_301309964672725d1b90bb313cc5887d);
+        
+    
+        var popup_bf495ddc861eabdddc1e93ef59df2f5f = L.popup({
+  "maxWidth": 220,
+});
+
+        
+            
+                var html_22e2575266f87abad8ad6254f16d60cd = $(`<div id="html_22e2575266f87abad8ad6254f16d60cd" style="width: 100.0%; height: 100.0%;"><b>Bangladesh</b><br>저수출·수출유지·소비유지<br>수출비중 변화 -1.1%p<br>민간소비 변화 -6.4%p</div>`)[0];
+                popup_bf495ddc861eabdddc1e93ef59df2f5f.setContent(html_22e2575266f87abad8ad6254f16d60cd);
+            
+        
+
+        circle_marker_1baeed3cabd9825d8969fea17c18e494.bindPopup(popup_bf495ddc861eabdddc1e93ef59df2f5f)
+        ;
+
+        
+    
+    
+            var circle_marker_49c6af0fdc2750e4af1bbcf9c18fe91c = L.circleMarker(
+                [42.7105, 23.3238],
+                {"bubblingMouseEvents": true, "color": "#2a78b5", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2a78b5", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(map_301309964672725d1b90bb313cc5887d);
+        
+    
+        var popup_a2b0416149a5de8c81fd14b0ac64a3f2 = L.popup({
+  "maxWidth": 220,
+});
+
+        
+            
+                var html_85e5f1755e88aa6dfe1942c49c5be30a = $(`<div id="html_85e5f1755e88aa6dfe1942c49c5be30a" style="width: 100.0%; height: 100.0%;"><b>Bulgaria</b><br>고수출·수출↑·소비↓<br>수출비중 변화 +23.7%p<br>민간소비 변화 -9.1%p</div>`)[0];
+                popup_a2b0416149a5de8c81fd14b0ac64a3f2.setContent(html_85e5f1755e88aa6dfe1942c49c5be30a);
+            
+        
+
+        circle_marker_49c6af0fdc2750e4af1bbcf9c18fe91c.bindPopup(popup_a2b0416149a5de8c81fd14b0ac64a3f2)
+        ;
+
+        
+    
+    
+            var circle_marker_9f90deda7f1b21ae40fdea66d0fd75c8 = L.circleMarker(
+                [26.1921, 50.5354],
+                {"bubblingMouseEvents": true, "color": "#2a78b5", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2a78b5", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(map_301309964672725d1b90bb313cc5887d);
+        
+    
+        var popup_99b3a0f8246ddb0fc8df38f73f9b3e30 = L.popup({
+  "maxWidth": 220,
+});
+
+        
+            
+                var html_b3bfbcf2c89323c7da68c4d144e96acd = $(`<div id="html_b3bfbcf2c89323c7da68c4d144e96acd" style="width: 100.0%; height: 100.0%;"><b>Bahrain</b><br>고수출·수출↑·소비↓<br>수출비중 변화 +0.9%p<br>민간소비 변화 -1.1%p</div>`)[0];
+                popup_99b3a0f8246ddb0fc8df38f73f9b3e30.setContent(html_b3bfbcf2c89323c7da68c4d144e96acd);
+            
+        
+
+        circle_marker_9f90deda7f1b21ae40fdea66d0fd75c8.bindPopup(popup_99b3a0f8246ddb0fc8df38f73f9b3e30)
+        ;
+
+        
+    
+    
+            var circle_marker_42cfda3a11784add7b7ba0cbc64114b5 = L.circleMarker(
+                [25.0661, -77.339],
+                {"bubblingMouseEvents": true, "color": "#e8833a", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#e8833a", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(map_301309964672725d1b90bb313cc5887d);
+        
+    
+        var popup_27b5a230b71e82980c6414b03952ec1e = L.popup({
+  "maxWidth": 220,
+});
+
+        
+            
+                var html_87f83f883bdc28aafec9c6cac1bf9c1d = $(`<div id="html_87f83f883bdc28aafec9c6cac1bf9c1d" style="width: 100.0%; height: 100.0%;"><b>Bahamas, The</b><br>고수출·수출↓·소비↑<br>수출비중 변화 -4.8%p<br>민간소비 변화 +5.1%p</div>`)[0];
+                popup_27b5a230b71e82980c6414b03952ec1e.setContent(html_87f83f883bdc28aafec9c6cac1bf9c1d);
+            
+        
+
+        circle_marker_42cfda3a11784add7b7ba0cbc64114b5.bindPopup(popup_27b5a230b71e82980c6414b03952ec1e)
+        ;
+
+        
+    
+    
+            var circle_marker_d42f75530da27074cb7e181e60928463 = L.circleMarker(
+                [43.8607, 18.4214],
+                {"bubblingMouseEvents": true, "color": "#3a9d5d", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#3a9d5d", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(map_301309964672725d1b90bb313cc5887d);
+        
+    
+        var popup_f1af288b37fc634d850cb1f682fcd80b = L.popup({
+  "maxWidth": 220,
+});
+
+        
+            
+                var html_84eb4aaeb11269cf0fe5ffaae1d8d2fc = $(`<div id="html_84eb4aaeb11269cf0fe5ffaae1d8d2fc" style="width: 100.0%; height: 100.0%;"><b>Bosnia and Herzegovina</b><br>저수출·수출↑·소비↓<br>수출비중 변화 +18.0%p<br>민간소비 변화 -22.6%p</div>`)[0];
+                popup_f1af288b37fc634d850cb1f682fcd80b.setContent(html_84eb4aaeb11269cf0fe5ffaae1d8d2fc);
+            
+        
+
+        circle_marker_d42f75530da27074cb7e181e60928463.bindPopup(popup_f1af288b37fc634d850cb1f682fcd80b)
+        ;
+
+        
+    
+    
+            var circle_marker_b8a81472f8566dfec889b4a339e430dc = L.circleMarker(
+                [53.9678, 27.5766],
+                {"bubblingMouseEvents": true, "color": "#2a78b5", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2a78b5", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(map_301309964672725d1b90bb313cc5887d);
+        
+    
+        var popup_99f5c209b1c9cf49b9296df319f06bed = L.popup({
+  "maxWidth": 220,
+});
+
+        
+            
+                var html_a51def3c226433e0f92809518d6c04bd = $(`<div id="html_a51def3c226433e0f92809518d6c04bd" style="width: 100.0%; height: 100.0%;"><b>Belarus</b><br>고수출·수출↑·소비↓<br>수출비중 변화 +1.5%p<br>민간소비 변화 -1.7%p</div>`)[0];
+                popup_99f5c209b1c9cf49b9296df319f06bed.setContent(html_a51def3c226433e0f92809518d6c04bd);
+            
+        
+
+        circle_marker_b8a81472f8566dfec889b4a339e430dc.bindPopup(popup_99f5c209b1c9cf49b9296df319f06bed)
+        ;
+
+        
+    
+    
+            var circle_marker_fdd4da9c1a67b753f927df8cc30a151e = L.circleMarker(
+                [17.2534, -88.7713],
+                {"bubblingMouseEvents": true, "color": "#2a78b5", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2a78b5", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(map_301309964672725d1b90bb313cc5887d);
+        
+    
+        var popup_e9987909acb4587252a62b7ca258d9a4 = L.popup({
+  "maxWidth": 220,
+});
+
+        
+            
+                var html_9b6d586cb5ff4ba67d796929694326c5 = $(`<div id="html_9b6d586cb5ff4ba67d796929694326c5" style="width: 100.0%; height: 100.0%;"><b>Belize</b><br>고수출·수출↑·소비↓<br>수출비중 변화 +3.8%p<br>민간소비 변화 -2.3%p</div>`)[0];
+                popup_e9987909acb4587252a62b7ca258d9a4.setContent(html_9b6d586cb5ff4ba67d796929694326c5);
+            
+        
+
+        circle_marker_fdd4da9c1a67b753f927df8cc30a151e.bindPopup(popup_e9987909acb4587252a62b7ca258d9a4)
+        ;
+
+        
+    
+    
+            var circle_marker_810b44cc54fd7060682901578f90a315 = L.circleMarker(
+                [-13.9908, -66.1936],
+                {"bubblingMouseEvents": true, "color": "#9fb0c4", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#9fb0c4", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(map_301309964672725d1b90bb313cc5887d);
+        
+    
+        var popup_63c6ddbb5681e17733cfaf4d31444f70 = L.popup({
+  "maxWidth": 220,
+});
+
+        
+            
+                var html_9e5b99cd2c917d1c62b714c27dd52e5b = $(`<div id="html_9e5b99cd2c917d1c62b714c27dd52e5b" style="width: 100.0%; height: 100.0%;"><b>Bolivia</b><br>저수출·수출유지·소비유지<br>수출비중 변화 -7.6%p<br>민간소비 변화 -2.2%p</div>`)[0];
+                popup_63c6ddbb5681e17733cfaf4d31444f70.setContent(html_9e5b99cd2c917d1c62b714c27dd52e5b);
+            
+        
+
+        circle_marker_810b44cc54fd7060682901578f90a315.bindPopup(popup_63c6ddbb5681e17733cfaf4d31444f70)
+        ;
+
+        
+    
+    
+            var circle_marker_285b7d97a15ee45c42a146efa1625047 = L.circleMarker(
+                [-15.7801, -47.9292],
+                {"bubblingMouseEvents": true, "color": "#9fb0c4", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#9fb0c4", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(map_301309964672725d1b90bb313cc5887d);
+        
+    
+        var popup_7cfc5ffb6c05b79374ad343a157c721e = L.popup({
+  "maxWidth": 220,
+});
+
+        
+            
+                var html_142e9da12131bc9870d9ce45385609c2 = $(`<div id="html_142e9da12131bc9870d9ce45385609c2" style="width: 100.0%; height: 100.0%;"><b>Brazil</b><br>저수출·수출유지·소비유지<br>수출비중 변화 +1.9%p<br>민간소비 변화 +1.9%p</div>`)[0];
+                popup_7cfc5ffb6c05b79374ad343a157c721e.setContent(html_142e9da12131bc9870d9ce45385609c2);
+            
+        
+
+        circle_marker_285b7d97a15ee45c42a146efa1625047.bindPopup(popup_7cfc5ffb6c05b79374ad343a157c721e)
+        ;
+
+        
+    
+    
+            var circle_marker_0192603757759856c488e81f3c790f97 = L.circleMarker(
+                [4.94199, 114.946],
+                {"bubblingMouseEvents": true, "color": "#e8833a", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#e8833a", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(map_301309964672725d1b90bb313cc5887d);
+        
+    
+        var popup_2d110dadd65c1f9918d3461cbffd6993 = L.popup({
+  "maxWidth": 220,
+});
+
+        
+            
+                var html_aa1aa0b6c643fa894abb98679635fe36 = $(`<div id="html_aa1aa0b6c643fa894abb98679635fe36" style="width: 100.0%; height: 100.0%;"><b>Brunei Darussalam</b><br>고수출·수출↓·소비↑<br>수출비중 변화 +5.8%p<br>민간소비 변화 +7.1%p</div>`)[0];
+                popup_2d110dadd65c1f9918d3461cbffd6993.setContent(html_aa1aa0b6c643fa894abb98679635fe36);
+            
+        
+
+        circle_marker_0192603757759856c488e81f3c790f97.bindPopup(popup_2d110dadd65c1f9918d3461cbffd6993)
+        ;
+
+        
+    
+    
+            var circle_marker_e48677c9b4ecaa1783104620f13cdd40 = L.circleMarker(
+                [27.5768, 89.6177],
+                {"bubblingMouseEvents": true, "color": "#e8833a", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#e8833a", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(map_301309964672725d1b90bb313cc5887d);
+        
+    
+        var popup_2c2fdcec02a482727f5efc9b63a2989a = L.popup({
+  "maxWidth": 220,
+});
+
+        
+            
+                var html_d2448b8f3c8f04e180e06f255f278032 = $(`<div id="html_d2448b8f3c8f04e180e06f255f278032" style="width: 100.0%; height: 100.0%;"><b>Bhutan</b><br>고수출·수출↓·소비↑<br>수출비중 변화 -5.4%p<br>민간소비 변화 +15.1%p</div>`)[0];
+                popup_2c2fdcec02a482727f5efc9b63a2989a.setContent(html_d2448b8f3c8f04e180e06f255f278032);
+            
+        
+
+        circle_marker_e48677c9b4ecaa1783104620f13cdd40.bindPopup(popup_2c2fdcec02a482727f5efc9b63a2989a)
+        ;
+
+        
+    
+    
+            var circle_marker_722d80b9518544e880493e0e7f4713d9 = L.circleMarker(
+                [-24.6544, 25.9201],
+                {"bubblingMouseEvents": true, "color": "#e8833a", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#e8833a", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(map_301309964672725d1b90bb313cc5887d);
+        
+    
+        var popup_a9bf97420f41b3034233bbeee8176bdd = L.popup({
+  "maxWidth": 220,
+});
+
+        
+            
+                var html_13cca74e1865ea2a3017982e25ebe192 = $(`<div id="html_13cca74e1865ea2a3017982e25ebe192" style="width: 100.0%; height: 100.0%;"><b>Botswana</b><br>고수출·수출↓·소비↑<br>수출비중 변화 -10.5%p<br>민간소비 변화 +7.0%p</div>`)[0];
+                popup_a9bf97420f41b3034233bbeee8176bdd.setContent(html_13cca74e1865ea2a3017982e25ebe192);
+            
+        
+
+        circle_marker_722d80b9518544e880493e0e7f4713d9.bindPopup(popup_a9bf97420f41b3034233bbeee8176bdd)
+        ;
+
+        
+    
+    
+            var circle_marker_57f832e18ff628fb29dfc78e9adc05c2 = L.circleMarker(
+                [5.63056, 21.6407],
+                {"bubblingMouseEvents": true, "color": "#9fb0c4", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#9fb0c4", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(map_301309964672725d1b90bb313cc5887d);
+        
+    
+        var popup_cf3fcfd52ff9fce47adc2b3ddcc33481 = L.popup({
+  "maxWidth": 220,
+});
+
+        
+            
+                var html_2e856528588d86a19386efa9d6a0dac9 = $(`<div id="html_2e856528588d86a19386efa9d6a0dac9" style="width: 100.0%; height: 100.0%;"><b>Central African Republic</b><br>저수출·수출유지·소비유지<br>수출비중 변화 -1.1%p<br>민간소비 변화 +6.6%p</div>`)[0];
+                popup_cf3fcfd52ff9fce47adc2b3ddcc33481.setContent(html_2e856528588d86a19386efa9d6a0dac9);
+            
+        
+
+        circle_marker_57f832e18ff628fb29dfc78e9adc05c2.bindPopup(popup_cf3fcfd52ff9fce47adc2b3ddcc33481)
+        ;
+
+        
+    
+    
+            var circle_marker_4ea5dd6a6e2efbd1177c5e6cfe354430 = L.circleMarker(
+                [45.4215, -75.6919],
+                {"bubblingMouseEvents": true, "color": "#9fb0c4", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#9fb0c4", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(map_301309964672725d1b90bb313cc5887d);
+        
+    
+        var popup_0b20522e84684dc3871cbdc6ae64e5c2 = L.popup({
+  "maxWidth": 220,
+});
+
+        
+            
+                var html_168b5f2daf3e88deabceb20b2823ac3f = $(`<div id="html_168b5f2daf3e88deabceb20b2823ac3f" style="width: 100.0%; height: 100.0%;"><b>Canada</b><br>저수출·수출유지·소비유지<br>수출비중 변화 -6.5%p<br>민간소비 변화 +1.7%p</div>`)[0];
+                popup_0b20522e84684dc3871cbdc6ae64e5c2.setContent(html_168b5f2daf3e88deabceb20b2823ac3f);
+            
+        
+
+        circle_marker_4ea5dd6a6e2efbd1177c5e6cfe354430.bindPopup(popup_0b20522e84684dc3871cbdc6ae64e5c2)
+        ;
+
+        
+    
+    
+            var circle_marker_afbfaf9de685174ee101a7d78916ae86 = L.circleMarker(
+                [46.948, 7.44821],
+                {"bubblingMouseEvents": true, "color": "#2a78b5", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2a78b5", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(map_301309964672725d1b90bb313cc5887d);
+        
+    
+        var popup_2b7275026edb0c3211e87b54d6024edc = L.popup({
+  "maxWidth": 220,
+});
+
+        
+            
+                var html_734b322d1285b2cfef343e8d491103fe = $(`<div id="html_734b322d1285b2cfef343e8d491103fe" style="width: 100.0%; height: 100.0%;"><b>Switzerland</b><br>고수출·수출↑·소비↓<br>수출비중 변화 +15.9%p<br>민간소비 변화 -5.1%p</div>`)[0];
+                popup_2b7275026edb0c3211e87b54d6024edc.setContent(html_734b322d1285b2cfef343e8d491103fe);
+            
+        
+
+        circle_marker_afbfaf9de685174ee101a7d78916ae86.bindPopup(popup_2b7275026edb0c3211e87b54d6024edc)
+        ;
+
+        
+    
+    
+            var circle_marker_81e795a8ff0b6bf541b543d3b36c4850 = L.circleMarker(
+                [-33.475, -70.6475],
+                {"bubblingMouseEvents": true, "color": "#9fb0c4", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#9fb0c4", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(map_301309964672725d1b90bb313cc5887d);
+        
+    
+        var popup_c71fa7986aeaea9e22ba64de7ba1ba09 = L.popup({
+  "maxWidth": 220,
+});
+
+        
+            
+                var html_d7ee06ee439e26002452ff0b51cfd2cd = $(`<div id="html_d7ee06ee439e26002452ff0b51cfd2cd" style="width: 100.0%; height: 100.0%;"><b>Chile</b><br>저수출·수출유지·소비유지<br>수출비중 변화 -7.0%p<br>민간소비 변화 +3.1%p</div>`)[0];
+                popup_c71fa7986aeaea9e22ba64de7ba1ba09.setContent(html_d7ee06ee439e26002452ff0b51cfd2cd);
+            
+        
+
+        circle_marker_81e795a8ff0b6bf541b543d3b36c4850.bindPopup(popup_c71fa7986aeaea9e22ba64de7ba1ba09)
+        ;
+
+        
+    
+    
+            var circle_marker_2999f87dab72e0709bb696c4f9aa11f6 = L.circleMarker(
+                [40.0495, 116.286],
+                {"bubblingMouseEvents": true, "color": "#9fb0c4", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#9fb0c4", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(map_301309964672725d1b90bb313cc5887d);
+        
+    
+        var popup_ae8c01d70154ad81c9134a50d46ff2d1 = L.popup({
+  "maxWidth": 220,
+});
+
+        
+            
+                var html_cc67a54acf438a8de624e2f0e5b22ae7 = $(`<div id="html_cc67a54acf438a8de624e2f0e5b22ae7" style="width: 100.0%; height: 100.0%;"><b>China</b><br>저수출·수출유지·소비유지<br>수출비중 변화 -8.9%p<br>민간소비 변화 -3.1%p</div>`)[0];
+                popup_ae8c01d70154ad81c9134a50d46ff2d1.setContent(html_cc67a54acf438a8de624e2f0e5b22ae7);
+            
+        
+
+        circle_marker_2999f87dab72e0709bb696c4f9aa11f6.bindPopup(popup_ae8c01d70154ad81c9134a50d46ff2d1)
+        ;
+
+        
+    
+    
+            var circle_marker_4d1c82dd4a4673b1ff37270adbd96524 = L.circleMarker(
+                [3.8721, 11.5174],
+                {"bubblingMouseEvents": true, "color": "#9fb0c4", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#9fb0c4", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(map_301309964672725d1b90bb313cc5887d);
+        
+    
+        var popup_30a926de0066ddb56dbac2bf40ff2f93 = L.popup({
+  "maxWidth": 220,
+});
+
+        
+            
+                var html_2eb42e4dea9a26cc2a860676ab9b04c5 = $(`<div id="html_2eb42e4dea9a26cc2a860676ab9b04c5" style="width: 100.0%; height: 100.0%;"><b>Cameroon</b><br>저수출·수출유지·소비유지<br>수출비중 변화 -5.3%p<br>민간소비 변화 +1.4%p</div>`)[0];
+                popup_30a926de0066ddb56dbac2bf40ff2f93.setContent(html_2eb42e4dea9a26cc2a860676ab9b04c5);
+            
+        
+
+        circle_marker_4d1c82dd4a4673b1ff37270adbd96524.bindPopup(popup_30a926de0066ddb56dbac2bf40ff2f93)
+        ;
+
+        
+    
+    
+            var circle_marker_6f93e4b7cae2c9b2fbe89f79a02213d3 = L.circleMarker(
+                [-4.325, 15.3222],
+                {"bubblingMouseEvents": true, "color": "#3a9d5d", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#3a9d5d", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(map_301309964672725d1b90bb313cc5887d);
+        
+    
+        var popup_60ec19d39539586db7720a88f2593584 = L.popup({
+  "maxWidth": 220,
+});
+
+        
+            
+                var html_60cde7d270df2cdca41b88ea5466e664 = $(`<div id="html_60cde7d270df2cdca41b88ea5466e664" style="width: 100.0%; height: 100.0%;"><b>Congo, Dem. Rep.</b><br>저수출·수출↑·소비↓<br>수출비중 변화 +13.9%p<br>민간소비 변화 -26.1%p</div>`)[0];
+                popup_60ec19d39539586db7720a88f2593584.setContent(html_60cde7d270df2cdca41b88ea5466e664);
+            
+        
+
+        circle_marker_6f93e4b7cae2c9b2fbe89f79a02213d3.bindPopup(popup_60ec19d39539586db7720a88f2593584)
+        ;
+
+        
+    
+    
+            var circle_marker_f21641cf838d02a4a9bf4aa41da5a290 = L.circleMarker(
+                [-4.2767, 15.2662],
+                {"bubblingMouseEvents": true, "color": "#e8833a", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#e8833a", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(map_301309964672725d1b90bb313cc5887d);
+        
+    
+        var popup_edaf73667d15be8a8075373b9d7d2ee1 = L.popup({
+  "maxWidth": 220,
+});
+
+        
+            
+                var html_b356ff2ebb5d8398f5e9e636b2214705 = $(`<div id="html_b356ff2ebb5d8398f5e9e636b2214705" style="width: 100.0%; height: 100.0%;"><b>Congo, Rep.</b><br>고수출·수출↓·소비↑<br>수출비중 변화 -24.9%p<br>민간소비 변화 +10.3%p</div>`)[0];
+                popup_edaf73667d15be8a8075373b9d7d2ee1.setContent(html_b356ff2ebb5d8398f5e9e636b2214705);
+            
+        
+
+        circle_marker_f21641cf838d02a4a9bf4aa41da5a290.bindPopup(popup_edaf73667d15be8a8075373b9d7d2ee1)
+        ;
+
+        
+    
+    
+            var circle_marker_94cafb6ae9b97d0483cbb8dd32cfd58d = L.circleMarker(
+                [4.60987, -74.082],
+                {"bubblingMouseEvents": true, "color": "#9fb0c4", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#9fb0c4", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(map_301309964672725d1b90bb313cc5887d);
+        
+    
+        var popup_3f5b57d384ffa193bc92f5ced3097056 = L.popup({
+  "maxWidth": 220,
+});
+
+        
+            
+                var html_658ee3ea3c0e6c1f313985927cb692df = $(`<div id="html_658ee3ea3c0e6c1f313985927cb692df" style="width: 100.0%; height: 100.0%;"><b>Colombia</b><br>저수출·수출유지·소비유지<br>수출비중 변화 -0.1%p<br>민간소비 변화 +2.0%p</div>`)[0];
+                popup_3f5b57d384ffa193bc92f5ced3097056.setContent(html_658ee3ea3c0e6c1f313985927cb692df);
+            
+        
+
+        circle_marker_94cafb6ae9b97d0483cbb8dd32cfd58d.bindPopup(popup_3f5b57d384ffa193bc92f5ced3097056)
+        ;
+
+        
+    
+    
+            var circle_marker_849329efd5dc40eb387d7c5bd9c7f4ae = L.circleMarker(
+                [-11.6986, 43.2418],
+                {"bubblingMouseEvents": true, "color": "#9fb0c4", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#9fb0c4", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(map_301309964672725d1b90bb313cc5887d);
+        
+    
+        var popup_1fbb7bfb49fb689d8396e30fd6336b43 = L.popup({
+  "maxWidth": 220,
+});
+
+        
+            
+                var html_5fa7292684c1bc4918bc02e0916920f0 = $(`<div id="html_5fa7292684c1bc4918bc02e0916920f0" style="width: 100.0%; height: 100.0%;"><b>Comoros</b><br>저수출·수출유지·소비유지<br>수출비중 변화 +2.0%p<br>민간소비 변화 +7.7%p</div>`)[0];
+                popup_1fbb7bfb49fb689d8396e30fd6336b43.setContent(html_5fa7292684c1bc4918bc02e0916920f0);
+            
+        
+
+        circle_marker_849329efd5dc40eb387d7c5bd9c7f4ae.bindPopup(popup_1fbb7bfb49fb689d8396e30fd6336b43)
+        ;
+
+        
+    
+    
+            var circle_marker_e3e103fee372bb044e7fd4703143e0e6 = L.circleMarker(
+                [9.63701, -84.0089],
+                {"bubblingMouseEvents": true, "color": "#9fb0c4", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#9fb0c4", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(map_301309964672725d1b90bb313cc5887d);
+        
+    
+        var popup_45d3e44f9e6a723bb449abb1b0776cab = L.popup({
+  "maxWidth": 220,
+});
+
+        
+            
+                var html_d10ab4ee62f40af2f1e62fe82fe15da3 = $(`<div id="html_d10ab4ee62f40af2f1e62fe82fe15da3" style="width: 100.0%; height: 100.0%;"><b>Costa Rica</b><br>저수출·수출유지·소비유지<br>수출비중 변화 -6.9%p<br>민간소비 변화 -3.4%p</div>`)[0];
+                popup_45d3e44f9e6a723bb449abb1b0776cab.setContent(html_d10ab4ee62f40af2f1e62fe82fe15da3);
+            
+        
+
+        circle_marker_e3e103fee372bb044e7fd4703143e0e6.bindPopup(popup_45d3e44f9e6a723bb449abb1b0776cab)
+        ;
+
+        
+    
+    
+            var circle_marker_42335d100395f8aa466dc7ef59a23d9d = L.circleMarker(
+                [23.1333, -82.3667],
+                {"bubblingMouseEvents": true, "color": "#9fb0c4", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#9fb0c4", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(map_301309964672725d1b90bb313cc5887d);
+        
+    
+        var popup_ea651db7305a928b4d0e0482a16b5cb7 = L.popup({
+  "maxWidth": 220,
+});
+
+        
+            
+                var html_e66cf1e43aadd1c6ff7c431674622409 = $(`<div id="html_e66cf1e43aadd1c6ff7c431674622409" style="width: 100.0%; height: 100.0%;"><b>Cuba</b><br>저수출·수출유지·소비유지<br>수출비중 변화 +7.2%p<br>민간소비 변화 +1.9%p</div>`)[0];
+                popup_ea651db7305a928b4d0e0482a16b5cb7.setContent(html_e66cf1e43aadd1c6ff7c431674622409);
+            
+        
+
+        circle_marker_42335d100395f8aa466dc7ef59a23d9d.bindPopup(popup_ea651db7305a928b4d0e0482a16b5cb7)
+        ;
+
+        
+    
+    
+            var circle_marker_6cd35fa44067154d4f5f384e02a5e5fb = L.circleMarker(
+                [35.1676, 33.3736],
+                {"bubblingMouseEvents": true, "color": "#2a78b5", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2a78b5", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(map_301309964672725d1b90bb313cc5887d);
+        
+    
+        var popup_cda83e227a5ff09f6e020c7ecbc144fa = L.popup({
+  "maxWidth": 220,
+});
+
+        
+            
+                var html_022cd500c22955a4f1389962f52b3660 = $(`<div id="html_022cd500c22955a4f1389962f52b3660" style="width: 100.0%; height: 100.0%;"><b>Cyprus</b><br>고수출·수출↑·소비↓<br>수출비중 변화 +23.6%p<br>민간소비 변화 -0.2%p</div>`)[0];
+                popup_cda83e227a5ff09f6e020c7ecbc144fa.setContent(html_022cd500c22955a4f1389962f52b3660);
+            
+        
+
+        circle_marker_6cd35fa44067154d4f5f384e02a5e5fb.bindPopup(popup_cda83e227a5ff09f6e020c7ecbc144fa)
+        ;
+
+        
+    
+    
+            var circle_marker_65d7a447ed711f03afdc037b1e295b8f = L.circleMarker(
+                [50.0878, 14.4205],
+                {"bubblingMouseEvents": true, "color": "#2a78b5", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2a78b5", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(map_301309964672725d1b90bb313cc5887d);
+        
+    
+        var popup_1f86dec779ad95dce7ab11276177a847 = L.popup({
+  "maxWidth": 220,
+});
+
+        
+            
+                var html_f219fc0057984e08c379f341adfe5a22 = $(`<div id="html_f219fc0057984e08c379f341adfe5a22" style="width: 100.0%; height: 100.0%;"><b>Czechia</b><br>고수출·수출↑·소비↓<br>수출비중 변화 +18.1%p<br>민간소비 변화 -0.6%p</div>`)[0];
+                popup_1f86dec779ad95dce7ab11276177a847.setContent(html_f219fc0057984e08c379f341adfe5a22);
+            
+        
+
+        circle_marker_65d7a447ed711f03afdc037b1e295b8f.bindPopup(popup_1f86dec779ad95dce7ab11276177a847)
+        ;
+
+        
+    
+    
+            var circle_marker_ce74ebf78e45a7d0c6557ae1684690b2 = L.circleMarker(
+                [52.5235, 13.4115],
+                {"bubblingMouseEvents": true, "color": "#9fb0c4", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#9fb0c4", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(map_301309964672725d1b90bb313cc5887d);
+        
+    
+        var popup_9ece949a3642bb7465b8f1e61fa6995c = L.popup({
+  "maxWidth": 220,
+});
+
+        
+            
+                var html_1c1881da9baa9eec4b92b1476c7b5e4d = $(`<div id="html_1c1881da9baa9eec4b92b1476c7b5e4d" style="width: 100.0%; height: 100.0%;"><b>Germany</b><br>저수출·수출유지·소비유지<br>수출비중 변화 +8.3%p<br>민간소비 변화 -4.4%p</div>`)[0];
+                popup_9ece949a3642bb7465b8f1e61fa6995c.setContent(html_1c1881da9baa9eec4b92b1476c7b5e4d);
+            
+        
+
+        circle_marker_ce74ebf78e45a7d0c6557ae1684690b2.bindPopup(popup_9ece949a3642bb7465b8f1e61fa6995c)
+        ;
+
+        
+    
+    
+            var circle_marker_1d6dc4c7a322d1d0be7eb9afbd234bdd = L.circleMarker(
+                [55.6763, 12.5681],
+                {"bubblingMouseEvents": true, "color": "#2a78b5", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2a78b5", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(map_301309964672725d1b90bb313cc5887d);
+        
+    
+        var popup_55e8b8574eaae196af5cfb04832351b2 = L.popup({
+  "maxWidth": 220,
+});
+
+        
+            
+                var html_808bfe01e2947f8a9aa993ac46e998bc = $(`<div id="html_808bfe01e2947f8a9aa993ac46e998bc" style="width: 100.0%; height: 100.0%;"><b>Denmark</b><br>고수출·수출↑·소비↓<br>수출비중 변화 +13.3%p<br>민간소비 변화 -1.1%p</div>`)[0];
+                popup_55e8b8574eaae196af5cfb04832351b2.setContent(html_808bfe01e2947f8a9aa993ac46e998bc);
+            
+        
+
+        circle_marker_1d6dc4c7a322d1d0be7eb9afbd234bdd.bindPopup(popup_55e8b8574eaae196af5cfb04832351b2)
+        ;
+
+        
+    
+    
+            var circle_marker_13703b64d78568c454274bfe4d016232 = L.circleMarker(
+                [18.479, -69.8908],
+                {"bubblingMouseEvents": true, "color": "#9fb0c4", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#9fb0c4", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(map_301309964672725d1b90bb313cc5887d);
+        
+    
+        var popup_1d7b2fdf979cc83ae12351119c2ac89c = L.popup({
+  "maxWidth": 220,
+});
+
+        
+            
+                var html_beb1da6f31ce057ce8ce02b31dbd2e0e = $(`<div id="html_beb1da6f31ce057ce8ce02b31dbd2e0e" style="width: 100.0%; height: 100.0%;"><b>Dominican Republic</b><br>저수출·수출유지·소비유지<br>수출비중 변화 -10.7%p<br>민간소비 변화 -2.0%p</div>`)[0];
+                popup_1d7b2fdf979cc83ae12351119c2ac89c.setContent(html_beb1da6f31ce057ce8ce02b31dbd2e0e);
+            
+        
+
+        circle_marker_13703b64d78568c454274bfe4d016232.bindPopup(popup_1d7b2fdf979cc83ae12351119c2ac89c)
+        ;
+
+        
+    
+    
+            var circle_marker_23305d66e99eba1e79a50e90be99ecb7 = L.circleMarker(
+                [36.7397, 3.05097],
+                {"bubblingMouseEvents": true, "color": "#e8833a", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#e8833a", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(map_301309964672725d1b90bb313cc5887d);
+        
+    
+        var popup_65a239c509ecee9c2571b2e93eac7f3d = L.popup({
+  "maxWidth": 220,
+});
+
+        
+            
+                var html_0b9a8adc33fd26f11fe9b2777d825ca4 = $(`<div id="html_0b9a8adc33fd26f11fe9b2777d825ca4" style="width: 100.0%; height: 100.0%;"><b>Algeria</b><br>고수출·수출↓·소비↑<br>수출비중 변화 -17.8%p<br>민간소비 변화 +4.3%p</div>`)[0];
+                popup_65a239c509ecee9c2571b2e93eac7f3d.setContent(html_0b9a8adc33fd26f11fe9b2777d825ca4);
+            
+        
+
+        circle_marker_23305d66e99eba1e79a50e90be99ecb7.bindPopup(popup_65a239c509ecee9c2571b2e93eac7f3d)
+        ;
+
+        
+    
+    
+            var circle_marker_2b499b4c4127dc58ebf48249b3263567 = L.circleMarker(
+                [-0.229498, -78.5243],
+                {"bubblingMouseEvents": true, "color": "#9fb0c4", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#9fb0c4", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(map_301309964672725d1b90bb313cc5887d);
+        
+    
+        var popup_4d35a89faf9c1722cff007c417340e3e = L.popup({
+  "maxWidth": 220,
+});
+
+        
+            
+                var html_fbd00b6d4d24dd7a011f45fc0f2fd342 = $(`<div id="html_fbd00b6d4d24dd7a011f45fc0f2fd342" style="width: 100.0%; height: 100.0%;"><b>Ecuador</b><br>저수출·수출유지·소비유지<br>수출비중 변화 -6.6%p<br>민간소비 변화 -5.0%p</div>`)[0];
+                popup_4d35a89faf9c1722cff007c417340e3e.setContent(html_fbd00b6d4d24dd7a011f45fc0f2fd342);
+            
+        
+
+        circle_marker_2b499b4c4127dc58ebf48249b3263567.bindPopup(popup_4d35a89faf9c1722cff007c417340e3e)
+        ;
+
+        
+    
+    
+            var circle_marker_8ccf1aee936c0edea8f3c91880328159 = L.circleMarker(
+                [30.0982, 31.2461],
+                {"bubblingMouseEvents": true, "color": "#9fb0c4", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#9fb0c4", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(map_301309964672725d1b90bb313cc5887d);
+        
+    
+        var popup_d31d5ae74e16e8fa735e13b2c591a2c5 = L.popup({
+  "maxWidth": 220,
+});
+
+        
+            
+                var html_1be6e68cafe5e0c5347b6ada77b56004 = $(`<div id="html_1be6e68cafe5e0c5347b6ada77b56004" style="width: 100.0%; height: 100.0%;"><b>Egypt, Arab Rep.</b><br>저수출·수출유지·소비유지<br>수출비중 변화 -9.4%p<br>민간소비 변화 +8.4%p</div>`)[0];
+                popup_d31d5ae74e16e8fa735e13b2c591a2c5.setContent(html_1be6e68cafe5e0c5347b6ada77b56004);
+            
+        
+
+        circle_marker_8ccf1aee936c0edea8f3c91880328159.bindPopup(popup_d31d5ae74e16e8fa735e13b2c591a2c5)
+        ;
+
+        
+    
+    
+            var circle_marker_3f15b3330b5892a417e5e1df1ec93a5d = L.circleMarker(
+                [40.4167, -3.70327],
+                {"bubblingMouseEvents": true, "color": "#9fb0c4", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#9fb0c4", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(map_301309964672725d1b90bb313cc5887d);
+        
+    
+        var popup_cb34d3c89a4bfba1fbf41a845cc77282 = L.popup({
+  "maxWidth": 220,
+});
+
+        
+            
+                var html_8c6f39201cdbadc4f6150d33dc984935 = $(`<div id="html_8c6f39201cdbadc4f6150d33dc984935" style="width: 100.0%; height: 100.0%;"><b>Spain</b><br>저수출·수출유지·소비유지<br>수출비중 변화 +8.7%p<br>민간소비 변화 -1.5%p</div>`)[0];
+                popup_cb34d3c89a4bfba1fbf41a845cc77282.setContent(html_8c6f39201cdbadc4f6150d33dc984935);
+            
+        
+
+        circle_marker_3f15b3330b5892a417e5e1df1ec93a5d.bindPopup(popup_cb34d3c89a4bfba1fbf41a845cc77282)
+        ;
+
+        
+    
+    
+            var circle_marker_e965889edceef275c5796e95a0aef4ac = L.circleMarker(
+                [59.4392, 24.7586],
+                {"bubblingMouseEvents": true, "color": "#2a78b5", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2a78b5", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(map_301309964672725d1b90bb313cc5887d);
+        
+    
+        var popup_1e531755122498383b7da08a6bdf5d2d = L.popup({
+  "maxWidth": 220,
+});
+
+        
+            
+                var html_81847ec59ca6acf0a3058ad75b61533c = $(`<div id="html_81847ec59ca6acf0a3058ad75b61533c" style="width: 100.0%; height: 100.0%;"><b>Estonia</b><br>고수출·수출↑·소비↓<br>수출비중 변화 +14.7%p<br>민간소비 변화 -2.9%p</div>`)[0];
+                popup_1e531755122498383b7da08a6bdf5d2d.setContent(html_81847ec59ca6acf0a3058ad75b61533c);
+            
+        
+
+        circle_marker_e965889edceef275c5796e95a0aef4ac.bindPopup(popup_1e531755122498383b7da08a6bdf5d2d)
+        ;
+
+        
+    
+    
+            var circle_marker_7a51082f2576886794fc7fce81bd3c65 = L.circleMarker(
+                [60.1608, 24.9525],
+                {"bubblingMouseEvents": true, "color": "#9fb0c4", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#9fb0c4", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(map_301309964672725d1b90bb313cc5887d);
+        
+    
+        var popup_4ad36428418e552f4dcda7a5e47d3c6f = L.popup({
+  "maxWidth": 220,
+});
+
+        
+            
+                var html_ab2504fd9b15bb05e1298e902f6a0852 = $(`<div id="html_ab2504fd9b15bb05e1298e902f6a0852" style="width: 100.0%; height: 100.0%;"><b>Finland</b><br>저수출·수출유지·소비유지<br>수출비중 변화 -0.7%p<br>민간소비 변화 +2.7%p</div>`)[0];
+                popup_4ad36428418e552f4dcda7a5e47d3c6f.setContent(html_ab2504fd9b15bb05e1298e902f6a0852);
+            
+        
+
+        circle_marker_7a51082f2576886794fc7fce81bd3c65.bindPopup(popup_4ad36428418e552f4dcda7a5e47d3c6f)
+        ;
+
+        
+    
+    
+            var circle_marker_d742bb475262ccde3ea2631289388405 = L.circleMarker(
+                [-18.1149, 178.399],
+                {"bubblingMouseEvents": true, "color": "#e8833a", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#e8833a", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(map_301309964672725d1b90bb313cc5887d);
+        
+    
+        var popup_9af8f9505625728b0446aad65a289fac = L.popup({
+  "maxWidth": 220,
+});
+
+        
+            
+                var html_48e10f0729bb6c5863f158d73f311377 = $(`<div id="html_48e10f0729bb6c5863f158d73f311377" style="width: 100.0%; height: 100.0%;"><b>Fiji</b><br>고수출·수출↓·소비↑<br>수출비중 변화 -11.4%p<br>민간소비 변화 -1.7%p</div>`)[0];
+                popup_9af8f9505625728b0446aad65a289fac.setContent(html_48e10f0729bb6c5863f158d73f311377);
+            
+        
+
+        circle_marker_d742bb475262ccde3ea2631289388405.bindPopup(popup_9af8f9505625728b0446aad65a289fac)
+        ;
+
+        
+    
+    
+            var circle_marker_ab02d289a25809427838d9683670b018 = L.circleMarker(
+                [48.8566, 2.35097],
+                {"bubblingMouseEvents": true, "color": "#9fb0c4", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#9fb0c4", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(map_301309964672725d1b90bb313cc5887d);
+        
+    
+        var popup_9484b90401272c39443a7faaf764456a = L.popup({
+  "maxWidth": 220,
+});
+
+        
+            
+                var html_bca7cb02ac5b4a8cb12f1f5e45732b48 = $(`<div id="html_bca7cb02ac5b4a8cb12f1f5e45732b48" style="width: 100.0%; height: 100.0%;"><b>France</b><br>저수출·수출유지·소비유지<br>수출비중 변화 +4.0%p<br>민간소비 변화 -0.1%p</div>`)[0];
+                popup_9484b90401272c39443a7faaf764456a.setContent(html_bca7cb02ac5b4a8cb12f1f5e45732b48);
+            
+        
+
+        circle_marker_ab02d289a25809427838d9683670b018.bindPopup(popup_9484b90401272c39443a7faaf764456a)
+        ;
+
+        
+    
+    
+            var circle_marker_85c4d1fa2b742ff28d6f87fe23a0e450 = L.circleMarker(
+                [61.8926, -6.91181],
+                {"bubblingMouseEvents": true, "color": "#2a78b5", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2a78b5", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(map_301309964672725d1b90bb313cc5887d);
+        
+    
+        var popup_30fb574f0bc3d56414629bc1b442c55b = L.popup({
+  "maxWidth": 220,
+});
+
+        
+            
+                var html_b5e698a5729ab43a09d02d9ab4ec8545 = $(`<div id="html_b5e698a5729ab43a09d02d9ab4ec8545" style="width: 100.0%; height: 100.0%;"><b>Faroe Islands</b><br>고수출·수출↑·소비↓<br>수출비중 변화 +8.6%p<br>민간소비 변화 -12.3%p</div>`)[0];
+                popup_30fb574f0bc3d56414629bc1b442c55b.setContent(html_b5e698a5729ab43a09d02d9ab4ec8545);
+            
+        
+
+        circle_marker_85c4d1fa2b742ff28d6f87fe23a0e450.bindPopup(popup_30fb574f0bc3d56414629bc1b442c55b)
+        ;
+
+        
+    
+    
+            var circle_marker_378f833f27121c462423b4fb22702791 = L.circleMarker(
+                [0.38832, 9.45162],
+                {"bubblingMouseEvents": true, "color": "#e8833a", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#e8833a", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(map_301309964672725d1b90bb313cc5887d);
+        
+    
+        var popup_4558de6c624d0ca792cb1d6973a080d1 = L.popup({
+  "maxWidth": 220,
+});
+
+        
+            
+                var html_57b42a937038d596b5d7dde26d61b0bc = $(`<div id="html_57b42a937038d596b5d7dde26d61b0bc" style="width: 100.0%; height: 100.0%;"><b>Gabon</b><br>고수출·수출↓·소비↑<br>수출비중 변화 -2.8%p<br>민간소비 변화 +3.7%p</div>`)[0];
+                popup_4558de6c624d0ca792cb1d6973a080d1.setContent(html_57b42a937038d596b5d7dde26d61b0bc);
+            
+        
+
+        circle_marker_378f833f27121c462423b4fb22702791.bindPopup(popup_4558de6c624d0ca792cb1d6973a080d1)
+        ;
+
+        
+    
+    
+            var circle_marker_4ed0c3da7d13a7d7b06f08e4fed76d0c = L.circleMarker(
+                [51.5002, -0.126236],
+                {"bubblingMouseEvents": true, "color": "#9fb0c4", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#9fb0c4", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(map_301309964672725d1b90bb313cc5887d);
+        
+    
+        var popup_b3a222da07b89d433131d41397dce72c = L.popup({
+  "maxWidth": 220,
+});
+
+        
+            
+                var html_6aa908b8e0fa47f4cf440e00e9dd5768 = $(`<div id="html_6aa908b8e0fa47f4cf440e00e9dd5768" style="width: 100.0%; height: 100.0%;"><b>United Kingdom</b><br>저수출·수출유지·소비유지<br>수출비중 변화 +5.9%p<br>민간소비 변화 -2.6%p</div>`)[0];
+                popup_b3a222da07b89d433131d41397dce72c.setContent(html_6aa908b8e0fa47f4cf440e00e9dd5768);
+            
+        
+
+        circle_marker_4ed0c3da7d13a7d7b06f08e4fed76d0c.bindPopup(popup_b3a222da07b89d433131d41397dce72c)
+        ;
+
+        
+    
+    
+            var circle_marker_2fe77eb0aa335e4c3fc36650805289f6 = L.circleMarker(
+                [41.71, 44.793],
+                {"bubblingMouseEvents": true, "color": "#3a9d5d", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#3a9d5d", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(map_301309964672725d1b90bb313cc5887d);
+        
+    
+        var popup_6c2d057b07ad98d9cffb56b76c8e70c6 = L.popup({
+  "maxWidth": 220,
+});
+
+        
+            
+                var html_eef0ee9727fe57d2b887563b5e984285 = $(`<div id="html_eef0ee9727fe57d2b887563b5e984285" style="width: 100.0%; height: 100.0%;"><b>Georgia</b><br>저수출·수출↑·소비↓<br>수출비중 변화 +16.9%p<br>민간소비 변화 -7.1%p</div>`)[0];
+                popup_6c2d057b07ad98d9cffb56b76c8e70c6.setContent(html_eef0ee9727fe57d2b887563b5e984285);
+            
+        
+
+        circle_marker_2fe77eb0aa335e4c3fc36650805289f6.bindPopup(popup_6c2d057b07ad98d9cffb56b76c8e70c6)
+        ;
+
+        
+    
+    
+            var circle_marker_807ac9808b71d47c3b24ed6b90b79b9c = L.circleMarker(
+                [5.57045, -0.20795],
+                {"bubblingMouseEvents": true, "color": "#9fb0c4", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#9fb0c4", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(map_301309964672725d1b90bb313cc5887d);
+        
+    
+        var popup_2cd2abe79b7916d3d5463b3faba73ca8 = L.popup({
+  "maxWidth": 220,
+});
+
+        
+            
+                var html_b879cd0916426d44439d9595044e3274 = $(`<div id="html_b879cd0916426d44439d9595044e3274" style="width: 100.0%; height: 100.0%;"><b>Ghana</b><br>저수출·수출유지·소비유지<br>수출비중 변화 -4.8%p<br>민간소비 변화 -6.6%p</div>`)[0];
+                popup_2cd2abe79b7916d3d5463b3faba73ca8.setContent(html_b879cd0916426d44439d9595044e3274);
+            
+        
+
+        circle_marker_807ac9808b71d47c3b24ed6b90b79b9c.bindPopup(popup_2cd2abe79b7916d3d5463b3faba73ca8)
+        ;
+
+        
+    
+    
+            var circle_marker_d103d5ed774cda61ad4904c64a8a89a6 = L.circleMarker(
+                [9.51667, -13.7],
+                {"bubblingMouseEvents": true, "color": "#9fb0c4", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#9fb0c4", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(map_301309964672725d1b90bb313cc5887d);
+        
+    
+        var popup_5295dcc4418c50af5c9ed06b379ca624 = L.popup({
+  "maxWidth": 220,
+});
+
+        
+            
+                var html_b706d3202e98a580e3ab5d870aae252a = $(`<div id="html_b706d3202e98a580e3ab5d870aae252a" style="width: 100.0%; height: 100.0%;"><b>Guinea</b><br>저수출·수출유지·소비유지<br>수출비중 변화 +22.7%p<br>민간소비 변화 +11.9%p</div>`)[0];
+                popup_5295dcc4418c50af5c9ed06b379ca624.setContent(html_b706d3202e98a580e3ab5d870aae252a);
+            
+        
+
+        circle_marker_d103d5ed774cda61ad4904c64a8a89a6.bindPopup(popup_5295dcc4418c50af5c9ed06b379ca624)
+        ;
+
+        
+    
+    
+            var circle_marker_929c0fc4ac2de770d9ae82f8483569c7 = L.circleMarker(
+                [13.4495, -16.5885],
+                {"bubblingMouseEvents": true, "color": "#9fb0c4", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#9fb0c4", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(map_301309964672725d1b90bb313cc5887d);
+        
+    
+        var popup_955a87dbcbf32b31facf98668b72c9de = L.popup({
+  "maxWidth": 220,
+});
+
+        
+            
+                var html_c0ecbb3e25a742f0e27fafabc077699c = $(`<div id="html_c0ecbb3e25a742f0e27fafabc077699c" style="width: 100.0%; height: 100.0%;"><b>Gambia, The</b><br>저수출·수출유지·소비유지<br>수출비중 변화 -10.0%p<br>민간소비 변화 -0.1%p</div>`)[0];
+                popup_955a87dbcbf32b31facf98668b72c9de.setContent(html_c0ecbb3e25a742f0e27fafabc077699c);
+            
+        
+
+        circle_marker_929c0fc4ac2de770d9ae82f8483569c7.bindPopup(popup_955a87dbcbf32b31facf98668b72c9de)
+        ;
+
+        
+    
+    
+            var circle_marker_fcbd1bffdd9eedbc171e1f5957c0071f = L.circleMarker(
+                [11.8037, -15.1804],
+                {"bubblingMouseEvents": true, "color": "#3a9d5d", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#3a9d5d", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(map_301309964672725d1b90bb313cc5887d);
+        
+    
+        var popup_c087e9e8ff40d621ca4d2d64eb40c59e = L.popup({
+  "maxWidth": 220,
+});
+
+        
+            
+                var html_5393329d1c8221b84bf11254e73dd9b9 = $(`<div id="html_5393329d1c8221b84bf11254e73dd9b9" style="width: 100.0%; height: 100.0%;"><b>Guinea-Bissau</b><br>저수출·수출↑·소비↓<br>수출비중 변화 +7.6%p<br>민간소비 변화 -13.1%p</div>`)[0];
+                popup_c087e9e8ff40d621ca4d2d64eb40c59e.setContent(html_5393329d1c8221b84bf11254e73dd9b9);
+            
+        
+
+        circle_marker_fcbd1bffdd9eedbc171e1f5957c0071f.bindPopup(popup_c087e9e8ff40d621ca4d2d64eb40c59e)
+        ;
+
+        
+    
+    
+            var circle_marker_7d6c9076d463cbf2045140b87780c737 = L.circleMarker(
+                [37.9792, 23.7166],
+                {"bubblingMouseEvents": true, "color": "#9fb0c4", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#9fb0c4", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(map_301309964672725d1b90bb313cc5887d);
+        
+    
+        var popup_6a141522192f89a8dd0346335b725bde = L.popup({
+  "maxWidth": 220,
+});
+
+        
+            
+                var html_f399d5e066d9097239f943887f3262ab = $(`<div id="html_f399d5e066d9097239f943887f3262ab" style="width: 100.0%; height: 100.0%;"><b>Greece</b><br>저수출·수출유지·소비유지<br>수출비중 변화 +17.3%p<br>민간소비 변화 +4.6%p</div>`)[0];
+                popup_6a141522192f89a8dd0346335b725bde.setContent(html_f399d5e066d9097239f943887f3262ab);
+            
+        
+
+        circle_marker_7d6c9076d463cbf2045140b87780c737.bindPopup(popup_6a141522192f89a8dd0346335b725bde)
+        ;
+
+        
+    
+    
+            var circle_marker_53288ab0aee7726efef6ab55d2b20e53 = L.circleMarker(
+                [14.6248, -90.5328],
+                {"bubblingMouseEvents": true, "color": "#9fb0c4", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#9fb0c4", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(map_301309964672725d1b90bb313cc5887d);
+        
+    
+        var popup_4ab40512cc996f54a6a57cb1fe4286f6 = L.popup({
+  "maxWidth": 220,
+});
+
+        
+            
+                var html_7ad01f0eeb9dc6d0f6de9db2c656e859 = $(`<div id="html_7ad01f0eeb9dc6d0f6de9db2c656e859" style="width: 100.0%; height: 100.0%;"><b>Guatemala</b><br>저수출·수출유지·소비유지<br>수출비중 변화 -7.9%p<br>민간소비 변화 -1.0%p</div>`)[0];
+                popup_4ab40512cc996f54a6a57cb1fe4286f6.setContent(html_7ad01f0eeb9dc6d0f6de9db2c656e859);
+            
+        
+
+        circle_marker_53288ab0aee7726efef6ab55d2b20e53.bindPopup(popup_4ab40512cc996f54a6a57cb1fe4286f6)
+        ;
+
+        
+    
+    
+            var circle_marker_73d28dbbd4c40a575ac6e9d792f557f4 = L.circleMarker(
+                [15.1333, -87.4667],
+                {"bubblingMouseEvents": true, "color": "#e8833a", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#e8833a", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(map_301309964672725d1b90bb313cc5887d);
+        
+    
+        var popup_f44009fa97ef7be6cdc464d961779097 = L.popup({
+  "maxWidth": 220,
+});
+
+        
+            
+                var html_5f3a792954cb9e2b585aa1cdbc02e111 = $(`<div id="html_5f3a792954cb9e2b585aa1cdbc02e111" style="width: 100.0%; height: 100.0%;"><b>Honduras</b><br>고수출·수출↓·소비↑<br>수출비중 변화 -14.6%p<br>민간소비 변화 +7.7%p</div>`)[0];
+                popup_f44009fa97ef7be6cdc464d961779097.setContent(html_5f3a792954cb9e2b585aa1cdbc02e111);
+            
+        
+
+        circle_marker_73d28dbbd4c40a575ac6e9d792f557f4.bindPopup(popup_f44009fa97ef7be6cdc464d961779097)
+        ;
+
+        
+    
+    
+            var circle_marker_5f069143c9c2ba7f909365e3bdf5bfa8 = L.circleMarker(
+                [45.8069, 15.9614],
+                {"bubblingMouseEvents": true, "color": "#2a78b5", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2a78b5", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(map_301309964672725d1b90bb313cc5887d);
+        
+    
+        var popup_7bc10210e649c3b790732ac77540d5f3 = L.popup({
+  "maxWidth": 220,
+});
+
+        
+            
+                var html_d8e77e083cdaed6b4acd8fffbd110ff6 = $(`<div id="html_d8e77e083cdaed6b4acd8fffbd110ff6" style="width: 100.0%; height: 100.0%;"><b>Croatia</b><br>고수출·수출↑·소비↓<br>수출비중 변화 +13.3%p<br>민간소비 변화 -5.0%p</div>`)[0];
+                popup_7bc10210e649c3b790732ac77540d5f3.setContent(html_d8e77e083cdaed6b4acd8fffbd110ff6);
+            
+        
+
+        circle_marker_5f069143c9c2ba7f909365e3bdf5bfa8.bindPopup(popup_7bc10210e649c3b790732ac77540d5f3)
+        ;
+
+        
+    
+    
+            var circle_marker_45899acf24dbb8c68f4ec1ef22392ca7 = L.circleMarker(
+                [18.5392, -72.3288],
+                {"bubblingMouseEvents": true, "color": "#9fb0c4", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#9fb0c4", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(map_301309964672725d1b90bb313cc5887d);
+        
+    
+        var popup_7ebb5ffeaadb67db34cd14041c3d269b = L.popup({
+  "maxWidth": 220,
+});
+
+        
+            
+                var html_1e89f4d2724217f4dcb4a3746b743253 = $(`<div id="html_1e89f4d2724217f4dcb4a3746b743253" style="width: 100.0%; height: 100.0%;"><b>Haiti</b><br>저수출·수출유지·소비유지<br>수출비중 변화 -0.2%p<br>민간소비 변화 -0.1%p</div>`)[0];
+                popup_7ebb5ffeaadb67db34cd14041c3d269b.setContent(html_1e89f4d2724217f4dcb4a3746b743253);
+            
+        
+
+        circle_marker_45899acf24dbb8c68f4ec1ef22392ca7.bindPopup(popup_7ebb5ffeaadb67db34cd14041c3d269b)
+        ;
+
+        
+    
+    
+            var circle_marker_fe89fef32ed5b29410ad270511f44231 = L.circleMarker(
+                [47.4984, 19.0408],
+                {"bubblingMouseEvents": true, "color": "#2a78b5", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2a78b5", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(map_301309964672725d1b90bb313cc5887d);
+        
+    
+        var popup_e540b23d9a7c2c891f1bbc9d3796e0c5 = L.popup({
+  "maxWidth": 220,
+});
+
+        
+            
+                var html_de97ce1c8685672ceab8815e9a2edb2c = $(`<div id="html_de97ce1c8685672ceab8815e9a2edb2c" style="width: 100.0%; height: 100.0%;"><b>Hungary</b><br>고수출·수출↑·소비↓<br>수출비중 변화 +18.2%p<br>민간소비 변화 -5.0%p</div>`)[0];
+                popup_e540b23d9a7c2c891f1bbc9d3796e0c5.setContent(html_de97ce1c8685672ceab8815e9a2edb2c);
+            
+        
+
+        circle_marker_fe89fef32ed5b29410ad270511f44231.bindPopup(popup_e540b23d9a7c2c891f1bbc9d3796e0c5)
+        ;
+
+        
+    
+    
+            var circle_marker_893d56a93682e13bc0b5ee4af212d66e = L.circleMarker(
+                [-6.19752, 106.83],
+                {"bubblingMouseEvents": true, "color": "#9fb0c4", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#9fb0c4", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(map_301309964672725d1b90bb313cc5887d);
+        
+    
+        var popup_14a84d4b23b765dc76ddce94439e19fa = L.popup({
+  "maxWidth": 220,
+});
+
+        
+            
+                var html_7a5cd1e89f243218c804c9e3aebf6270 = $(`<div id="html_7a5cd1e89f243218c804c9e3aebf6270" style="width: 100.0%; height: 100.0%;"><b>Indonesia</b><br>저수출·수출유지·소비유지<br>수출비중 변화 -13.3%p<br>민간소비 변화 -8.2%p</div>`)[0];
+                popup_14a84d4b23b765dc76ddce94439e19fa.setContent(html_7a5cd1e89f243218c804c9e3aebf6270);
+            
+        
+
+        circle_marker_893d56a93682e13bc0b5ee4af212d66e.bindPopup(popup_14a84d4b23b765dc76ddce94439e19fa)
+        ;
+
+        
+    
+    
+            var circle_marker_42cd1987cb3acdffe98bd072ab8432cb = L.circleMarker(
+                [28.6353, 77.225],
+                {"bubblingMouseEvents": true, "color": "#9fb0c4", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#9fb0c4", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(map_301309964672725d1b90bb313cc5887d);
+        
+    
+        var popup_7ff2815cd36c6f129e1d6edf82d814c1 = L.popup({
+  "maxWidth": 220,
+});
+
+        
+            
+                var html_4b2ad09fd1f1227f9aec549030d9ec4e = $(`<div id="html_4b2ad09fd1f1227f9aec549030d9ec4e" style="width: 100.0%; height: 100.0%;"><b>India</b><br>저수출·수출유지·소비유지<br>수출비중 변화 +3.6%p<br>민간소비 변화 -0.8%p</div>`)[0];
+                popup_7ff2815cd36c6f129e1d6edf82d814c1.setContent(html_4b2ad09fd1f1227f9aec549030d9ec4e);
+            
+        
+
+        circle_marker_42cd1987cb3acdffe98bd072ab8432cb.bindPopup(popup_7ff2815cd36c6f129e1d6edf82d814c1)
+        ;
+
+        
+    
+    
+            var circle_marker_9ec0b400b86d097fe5c255240c7cbdf0 = L.circleMarker(
+                [35.6878, 51.4447],
+                {"bubblingMouseEvents": true, "color": "#9fb0c4", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#9fb0c4", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(map_301309964672725d1b90bb313cc5887d);
+        
+    
+        var popup_cffbcb5098f6d5008e84a1e9bf539727 = L.popup({
+  "maxWidth": 220,
+});
+
+        
+            
+                var html_130b179551fcd026acf8a3ff9b07c77c = $(`<div id="html_130b179551fcd026acf8a3ff9b07c77c" style="width: 100.0%; height: 100.0%;"><b>Iran, Islamic Rep.</b><br>저수출·수출유지·소비유지<br>수출비중 변화 -2.5%p<br>민간소비 변화 +0.4%p</div>`)[0];
+                popup_cffbcb5098f6d5008e84a1e9bf539727.setContent(html_130b179551fcd026acf8a3ff9b07c77c);
+            
+        
+
+        circle_marker_9ec0b400b86d097fe5c255240c7cbdf0.bindPopup(popup_cffbcb5098f6d5008e84a1e9bf539727)
+        ;
+
+        
+    
+    
+            var circle_marker_d923b1fb6c00acf1298a6364de0ab625 = L.circleMarker(
+                [33.3302, 44.394],
+                {"bubblingMouseEvents": true, "color": "#e8833a", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#e8833a", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(map_301309964672725d1b90bb313cc5887d);
+        
+    
+        var popup_2ab7e66b57d5f7f253e7827969f4ebda = L.popup({
+  "maxWidth": 220,
+});
+
+        
+            
+                var html_5860e5a32e16f4ffc397ec12e98365c1 = $(`<div id="html_5860e5a32e16f4ffc397ec12e98365c1" style="width: 100.0%; height: 100.0%;"><b>Iraq</b><br>고수출·수출↓·소비↑<br>수출비중 변화 -25.8%p<br>민간소비 변화 +13.3%p</div>`)[0];
+                popup_2ab7e66b57d5f7f253e7827969f4ebda.setContent(html_5860e5a32e16f4ffc397ec12e98365c1);
+            
+        
+
+        circle_marker_d923b1fb6c00acf1298a6364de0ab625.bindPopup(popup_2ab7e66b57d5f7f253e7827969f4ebda)
+        ;
+
+        
+    
+    
+            var circle_marker_6185da213d46cb30c315d0ef93f88fcf = L.circleMarker(
+                [64.1353, -21.8952],
+                {"bubblingMouseEvents": true, "color": "#3a9d5d", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#3a9d5d", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(map_301309964672725d1b90bb313cc5887d);
+        
+    
+        var popup_912caca5ff5dbd95eae548b7ad8689fb = L.popup({
+  "maxWidth": 220,
+});
+
+        
+            
+                var html_aaac0cc04b016255fbc21305b2bed43a = $(`<div id="html_aaac0cc04b016255fbc21305b2bed43a" style="width: 100.0%; height: 100.0%;"><b>Iceland</b><br>저수출·수출↑·소비↓<br>수출비중 변화 +10.8%p<br>민간소비 변화 -6.0%p</div>`)[0];
+                popup_912caca5ff5dbd95eae548b7ad8689fb.setContent(html_aaac0cc04b016255fbc21305b2bed43a);
+            
+        
+
+        circle_marker_6185da213d46cb30c315d0ef93f88fcf.bindPopup(popup_912caca5ff5dbd95eae548b7ad8689fb)
+        ;
+
+        
+    
+    
+            var circle_marker_0bd8e048c7f3763e1a8df74a6f597a9b = L.circleMarker(
+                [31.7717, 35.2035],
+                {"bubblingMouseEvents": true, "color": "#9fb0c4", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#9fb0c4", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(map_301309964672725d1b90bb313cc5887d);
+        
+    
+        var popup_a99a748efb160000dbb17a12a9ef98c4 = L.popup({
+  "maxWidth": 220,
+});
+
+        
+            
+                var html_84b32f0554bf3fabc45718428319ff49 = $(`<div id="html_84b32f0554bf3fabc45718428319ff49" style="width: 100.0%; height: 100.0%;"><b>Israel</b><br>저수출·수출유지·소비유지<br>수출비중 변화 -5.7%p<br>민간소비 변화 -3.1%p</div>`)[0];
+                popup_a99a748efb160000dbb17a12a9ef98c4.setContent(html_84b32f0554bf3fabc45718428319ff49);
+            
+        
+
+        circle_marker_0bd8e048c7f3763e1a8df74a6f597a9b.bindPopup(popup_a99a748efb160000dbb17a12a9ef98c4)
+        ;
+
+        
+    
+    
+            var circle_marker_c7867ad36fb237fb473edef2aed318d6 = L.circleMarker(
+                [41.8955, 12.4823],
+                {"bubblingMouseEvents": true, "color": "#9fb0c4", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#9fb0c4", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(map_301309964672725d1b90bb313cc5887d);
+        
+    
+        var popup_7ba80425fb416b7159a5ab39649ac847 = L.popup({
+  "maxWidth": 220,
+});
+
+        
+            
+                var html_b32ebd92362deb51e3b7081ace8c3903 = $(`<div id="html_b32ebd92362deb51e3b7081ace8c3903" style="width: 100.0%; height: 100.0%;"><b>Italy</b><br>저수출·수출유지·소비유지<br>수출비중 변화 +6.1%p<br>민간소비 변화 -0.2%p</div>`)[0];
+                popup_7ba80425fb416b7159a5ab39649ac847.setContent(html_b32ebd92362deb51e3b7081ace8c3903);
+            
+        
+
+        circle_marker_c7867ad36fb237fb473edef2aed318d6.bindPopup(popup_7ba80425fb416b7159a5ab39649ac847)
+        ;
+
+        
+    
+    
+            var circle_marker_c98244f481021f4c1b745329d48a8d85 = L.circleMarker(
+                [35.67, 139.77],
+                {"bubblingMouseEvents": true, "color": "#9fb0c4", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#9fb0c4", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(map_301309964672725d1b90bb313cc5887d);
+        
+    
+        var popup_1432accf79329b68305908a0ab9cfb36 = L.popup({
+  "maxWidth": 220,
+});
+
+        
+            
+                var html_c5a5e5250e8cf28ddb6909bc462c17bb = $(`<div id="html_c5a5e5250e8cf28ddb6909bc462c17bb" style="width: 100.0%; height: 100.0%;"><b>Japan</b><br>저수출·수출유지·소비유지<br>수출비중 변화 +5.1%p<br>민간소비 변화 -0.3%p</div>`)[0];
+                popup_1432accf79329b68305908a0ab9cfb36.setContent(html_c5a5e5250e8cf28ddb6909bc462c17bb);
+            
+        
+
+        circle_marker_c98244f481021f4c1b745329d48a8d85.bindPopup(popup_1432accf79329b68305908a0ab9cfb36)
+        ;
+
+        
+    
+    
+            var circle_marker_d76aeabbee6a18f7c1e3d6bea76b042f = L.circleMarker(
+                [51.1879, 71.4382],
+                {"bubblingMouseEvents": true, "color": "#e8833a", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#e8833a", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(map_301309964672725d1b90bb313cc5887d);
+        
+    
+        var popup_af3a3c116346c2c2dfbc506d0779c49c = L.popup({
+  "maxWidth": 220,
+});
+
+        
+            
+                var html_7591ffc3090b243ee3f183d9967a90e8 = $(`<div id="html_7591ffc3090b243ee3f183d9967a90e8" style="width: 100.0%; height: 100.0%;"><b>Kazakhstan</b><br>고수출·수출↓·소비↑<br>수출비중 변화 -15.6%p<br>민간소비 변화 -0.7%p</div>`)[0];
+                popup_af3a3c116346c2c2dfbc506d0779c49c.setContent(html_7591ffc3090b243ee3f183d9967a90e8);
+            
+        
+
+        circle_marker_d76aeabbee6a18f7c1e3d6bea76b042f.bindPopup(popup_af3a3c116346c2c2dfbc506d0779c49c)
+        ;
+
+        
+    
+    
+            var circle_marker_4edefeb31edccf6c35f036dd73ba9f2a = L.circleMarker(
+                [-1.27975, 36.8126],
+                {"bubblingMouseEvents": true, "color": "#9fb0c4", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#9fb0c4", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(map_301309964672725d1b90bb313cc5887d);
+        
+    
+        var popup_1ae4903d9755908267caab2cac1cef35 = L.popup({
+  "maxWidth": 220,
+});
+
+        
+            
+                var html_5df3d68fc0b99bc38e86d882aa379373 = $(`<div id="html_5df3d68fc0b99bc38e86d882aa379373" style="width: 100.0%; height: 100.0%;"><b>Kenya</b><br>저수출·수출유지·소비유지<br>수출비중 변화 -10.8%p<br>민간소비 변화 -0.3%p</div>`)[0];
+                popup_1ae4903d9755908267caab2cac1cef35.setContent(html_5df3d68fc0b99bc38e86d882aa379373);
+            
+        
+
+        circle_marker_4edefeb31edccf6c35f036dd73ba9f2a.bindPopup(popup_1ae4903d9755908267caab2cac1cef35)
+        ;
+
+        
+    
+    
+            var circle_marker_a1ebdc49b96881bb22f45d0725bce49e = L.circleMarker(
+                [42.8851, 74.6057],
+                {"bubblingMouseEvents": true, "color": "#e8833a", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#e8833a", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(map_301309964672725d1b90bb313cc5887d);
+        
+    
+        var popup_a29cabaa3c111d7180717a852cd35fac = L.popup({
+  "maxWidth": 220,
+});
+
+        
+            
+                var html_42c40559973a7b7f876ca3dc322b020a = $(`<div id="html_42c40559973a7b7f876ca3dc322b020a" style="width: 100.0%; height: 100.0%;"><b>Kyrgyz Republic</b><br>고수출·수출↓·소비↑<br>수출비중 변화 -6.1%p<br>민간소비 변화 +5.6%p</div>`)[0];
+                popup_a29cabaa3c111d7180717a852cd35fac.setContent(html_42c40559973a7b7f876ca3dc322b020a);
+            
+        
+
+        circle_marker_a1ebdc49b96881bb22f45d0725bce49e.bindPopup(popup_a29cabaa3c111d7180717a852cd35fac)
+        ;
+
+        
+    
+    
+            var circle_marker_d186742a9ccd366be097511d4072b8e7 = L.circleMarker(
+                [11.5556, 104.874],
+                {"bubblingMouseEvents": true, "color": "#2a78b5", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2a78b5", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(map_301309964672725d1b90bb313cc5887d);
+        
+    
+        var popup_0caed8643d80d1694b488f2cb703a0c3 = L.popup({
+  "maxWidth": 220,
+});
+
+        
+            
+                var html_d903b2977b37aa7291722649c95229bc = $(`<div id="html_d903b2977b37aa7291722649c95229bc" style="width: 100.0%; height: 100.0%;"><b>Cambodia</b><br>고수출·수출↑·소비↓<br>수출비중 변화 +4.8%p<br>민간소비 변화 -16.2%p</div>`)[0];
+                popup_0caed8643d80d1694b488f2cb703a0c3.setContent(html_d903b2977b37aa7291722649c95229bc);
+            
+        
+
+        circle_marker_d186742a9ccd366be097511d4072b8e7.bindPopup(popup_0caed8643d80d1694b488f2cb703a0c3)
+        ;
+
+        
+    
+    
+            var circle_marker_46bcc35a0e2d2ddfd98e7a28d0b7111d = L.circleMarker(
+                [37.5323, 126.957],
+                {"bubblingMouseEvents": true, "color": "#9fb0c4", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#9fb0c4", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(map_301309964672725d1b90bb313cc5887d);
+        
+    
+        var popup_73b0efd481b978229d8c7d4f0f775154 = L.popup({
+  "maxWidth": 220,
+});
+
+        
+            
+                var html_c9428c6389500cf3f1983e215ca6c7c6 = $(`<div id="html_c9428c6389500cf3f1983e215ca6c7c6" style="width: 100.0%; height: 100.0%;"><b>Korea, Rep.</b><br>저수출·수출유지·소비유지<br>수출비중 변화 +6.3%p<br>민간소비 변화 -5.1%p</div>`)[0];
+                popup_73b0efd481b978229d8c7d4f0f775154.setContent(html_c9428c6389500cf3f1983e215ca6c7c6);
+            
+        
+
+        circle_marker_46bcc35a0e2d2ddfd98e7a28d0b7111d.bindPopup(popup_73b0efd481b978229d8c7d4f0f775154)
+        ;
+
+        
+    
+    
+            var circle_marker_a4c6baff54647cc38ab57d08a7dbcf5f = L.circleMarker(
+                [29.3721, 47.9824],
+                {"bubblingMouseEvents": true, "color": "#e8833a", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#e8833a", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(map_301309964672725d1b90bb313cc5887d);
+        
+    
+        var popup_fd6639e36e78c93205bbd1aaccf1196f = L.popup({
+  "maxWidth": 220,
+});
+
+        
+            
+                var html_ed5893bdd19c3c1cd815792e1c0589ac = $(`<div id="html_ed5893bdd19c3c1cd815792e1c0589ac" style="width: 100.0%; height: 100.0%;"><b>Kuwait</b><br>고수출·수출↓·소비↑<br>수출비중 변화 -4.1%p<br>민간소비 변화 +1.9%p</div>`)[0];
+                popup_fd6639e36e78c93205bbd1aaccf1196f.setContent(html_ed5893bdd19c3c1cd815792e1c0589ac);
+            
+        
+
+        circle_marker_a4c6baff54647cc38ab57d08a7dbcf5f.bindPopup(popup_fd6639e36e78c93205bbd1aaccf1196f)
+        ;
+
+        
+    
+    
+            var circle_marker_b73ac4203dca1b3e729638cb5805213e = L.circleMarker(
+                [33.8872, 35.5134],
+                {"bubblingMouseEvents": true, "color": "#e8833a", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#e8833a", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(map_301309964672725d1b90bb313cc5887d);
+        
+    
+        var popup_76f756d76bcfd2e0c667672446b2cdab = L.popup({
+  "maxWidth": 220,
+});
+
+        
+            
+                var html_38bb5459791cc38a4f27fdd65f9b9086 = $(`<div id="html_38bb5459791cc38a4f27fdd65f9b9086" style="width: 100.0%; height: 100.0%;"><b>Lebanon</b><br>고수출·수출↓·소비↑<br>수출비중 변화 -1.8%p<br>민간소비 변화 +23.0%p</div>`)[0];
+                popup_76f756d76bcfd2e0c667672446b2cdab.setContent(html_38bb5459791cc38a4f27fdd65f9b9086);
+            
+        
+
+        circle_marker_b73ac4203dca1b3e729638cb5805213e.bindPopup(popup_76f756d76bcfd2e0c667672446b2cdab)
+        ;
+
+        
+    
+    
+            var circle_marker_c54a726aeda04fdd4395e96914ca753a = L.circleMarker(
+                [32.8578, 13.1072],
+                {"bubblingMouseEvents": true, "color": "#e8833a", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#e8833a", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(map_301309964672725d1b90bb313cc5887d);
+        
+    
+        var popup_524063032f1d82ef3bdba1bd30165a85 = L.popup({
+  "maxWidth": 220,
+});
+
+        
+            
+                var html_45e5f9a8f8f81dc38e297a251dd1f173 = $(`<div id="html_45e5f9a8f8f81dc38e297a251dd1f173" style="width: 100.0%; height: 100.0%;"><b>Libya</b><br>고수출·수출↓·소비↑<br>수출비중 변화 -2.4%p<br>민간소비 변화 +3.9%p</div>`)[0];
+                popup_524063032f1d82ef3bdba1bd30165a85.setContent(html_45e5f9a8f8f81dc38e297a251dd1f173);
+            
+        
+
+        circle_marker_c54a726aeda04fdd4395e96914ca753a.bindPopup(popup_524063032f1d82ef3bdba1bd30165a85)
+        ;
+
+        
+    
+    
+            var circle_marker_691045860025ab9f5317ce8dd2bc45ac = L.circleMarker(
+                [54.6896, 25.2799],
+                {"bubblingMouseEvents": true, "color": "#2a78b5", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2a78b5", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(map_301309964672725d1b90bb313cc5887d);
+        
+    
+        var popup_b81134a34379041c5cb3b827a6e7b9c8 = L.popup({
+  "maxWidth": 220,
+});
+
+        
+            
+                var html_f4a04d7fab17fe02ecde758f7bcf4da4 = $(`<div id="html_f4a04d7fab17fe02ecde758f7bcf4da4" style="width: 100.0%; height: 100.0%;"><b>Lithuania</b><br>고수출·수출↑·소비↓<br>수출비중 변화 +27.4%p<br>민간소비 변화 -5.9%p</div>`)[0];
+                popup_b81134a34379041c5cb3b827a6e7b9c8.setContent(html_f4a04d7fab17fe02ecde758f7bcf4da4);
+            
+        
+
+        circle_marker_691045860025ab9f5317ce8dd2bc45ac.bindPopup(popup_b81134a34379041c5cb3b827a6e7b9c8)
+        ;
+
+        
+    
+    
+            var circle_marker_a084d5f4b92a3803585cabad2f1a849b = L.circleMarker(
+                [56.9465, 24.1048],
+                {"bubblingMouseEvents": true, "color": "#2a78b5", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2a78b5", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(map_301309964672725d1b90bb313cc5887d);
+        
+    
+        var popup_759a27b821195ad2dde6b9989edae4bc = L.popup({
+  "maxWidth": 220,
+});
+
+        
+            
+                var html_d025d7d3e2065c40586b7807c4eb470e = $(`<div id="html_d025d7d3e2065c40586b7807c4eb470e" style="width: 100.0%; height: 100.0%;"><b>Latvia</b><br>고수출·수출↑·소비↓<br>수출비중 변화 +25.7%p<br>민간소비 변화 -3.7%p</div>`)[0];
+                popup_759a27b821195ad2dde6b9989edae4bc.setContent(html_d025d7d3e2065c40586b7807c4eb470e);
+            
+        
+
+        circle_marker_a084d5f4b92a3803585cabad2f1a849b.bindPopup(popup_759a27b821195ad2dde6b9989edae4bc)
+        ;
+
+        
+    
+    
+            var circle_marker_36a59de98e0f5df36ad3f1df2a9554e9 = L.circleMarker(
+                [22.1667, 113.55],
+                {"bubblingMouseEvents": true, "color": "#e8833a", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#e8833a", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(map_301309964672725d1b90bb313cc5887d);
+        
+    
+        var popup_856c7bab30c1990964ec75f7f44be60e = L.popup({
+  "maxWidth": 220,
+});
+
+        
+            
+                var html_70186f24105fe753fb630616fcda3894 = $(`<div id="html_70186f24105fe753fb630616fcda3894" style="width: 100.0%; height: 100.0%;"><b>Macao SAR, China</b><br>고수출·수출↓·소비↑<br>수출비중 변화 -6.2%p<br>민간소비 변화 -3.1%p</div>`)[0];
+                popup_856c7bab30c1990964ec75f7f44be60e.setContent(html_70186f24105fe753fb630616fcda3894);
+            
+        
+
+        circle_marker_36a59de98e0f5df36ad3f1df2a9554e9.bindPopup(popup_856c7bab30c1990964ec75f7f44be60e)
+        ;
+
+        
+    
+    
+            var circle_marker_3d873034bf5e58a3bf16d433d9c732a8 = L.circleMarker(
+                [33.9905, -6.8704],
+                {"bubblingMouseEvents": true, "color": "#9fb0c4", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#9fb0c4", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(map_301309964672725d1b90bb313cc5887d);
+        
+    
+        var popup_d01529fbfc8d3dc0d1eb58b3f1d2da59 = L.popup({
+  "maxWidth": 220,
+});
+
+        
+            
+                var html_acdd6fa3ad062d2c5870ac840c6e6cf3 = $(`<div id="html_acdd6fa3ad062d2c5870ac840c6e6cf3" style="width: 100.0%; height: 100.0%;"><b>Morocco</b><br>저수출·수출유지·소비유지<br>수출비중 변화 +8.5%p<br>민간소비 변화 +7.7%p</div>`)[0];
+                popup_d01529fbfc8d3dc0d1eb58b3f1d2da59.setContent(html_acdd6fa3ad062d2c5870ac840c6e6cf3);
+            
+        
+
+        circle_marker_3d873034bf5e58a3bf16d433d9c732a8.bindPopup(popup_d01529fbfc8d3dc0d1eb58b3f1d2da59)
+        ;
+
+        
+    
+    
+            var circle_marker_bb2452f34a9e4534109e6d16b16a499e = L.circleMarker(
+                [47.0167, 28.8497],
+                {"bubblingMouseEvents": true, "color": "#e8833a", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#e8833a", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(map_301309964672725d1b90bb313cc5887d);
+        
+    
+        var popup_c9fe80f007d011373b487784711b31e6 = L.popup({
+  "maxWidth": 220,
+});
+
+        
+            
+                var html_7c46659523c8d999400463eac3d18c57 = $(`<div id="html_7c46659523c8d999400463eac3d18c57" style="width: 100.0%; height: 100.0%;"><b>Moldova</b><br>고수출·수출↓·소비↑<br>수출비중 변화 -17.1%p<br>민간소비 변화 -4.8%p</div>`)[0];
+                popup_c9fe80f007d011373b487784711b31e6.setContent(html_7c46659523c8d999400463eac3d18c57);
+            
+        
+
+        circle_marker_bb2452f34a9e4534109e6d16b16a499e.bindPopup(popup_c9fe80f007d011373b487784711b31e6)
+        ;
+
+        
+    
+    
+            var circle_marker_1e92a7dbdf48cdc8b4380a4d881cfb18 = L.circleMarker(
+                [-20.4667, 45.7167],
+                {"bubblingMouseEvents": true, "color": "#9fb0c4", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#9fb0c4", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(map_301309964672725d1b90bb313cc5887d);
+        
+    
+        var popup_84e5d1f7295b84c9b8270d2a015a3056 = L.popup({
+  "maxWidth": 220,
+});
+
+        
+            
+                var html_e17f6536e4ba311dd2677a7546852612 = $(`<div id="html_e17f6536e4ba311dd2677a7546852612" style="width: 100.0%; height: 100.0%;"><b>Madagascar</b><br>저수출·수출유지·소비유지<br>수출비중 변화 +5.8%p<br>민간소비 변화 +0.2%p</div>`)[0];
+                popup_84e5d1f7295b84c9b8270d2a015a3056.setContent(html_e17f6536e4ba311dd2677a7546852612);
+            
+        
+
+        circle_marker_1e92a7dbdf48cdc8b4380a4d881cfb18.bindPopup(popup_84e5d1f7295b84c9b8270d2a015a3056)
+        ;
+
+        
+    
+    
+            var circle_marker_e5521f5ae70bd7922038449ba4ec2bd1 = L.circleMarker(
+                [19.427, -99.1276],
+                {"bubblingMouseEvents": true, "color": "#9fb0c4", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#9fb0c4", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(map_301309964672725d1b90bb313cc5887d);
+        
+    
+        var popup_3eef3c9e89768ec43c745613ab760a02 = L.popup({
+  "maxWidth": 220,
+});
+
+        
+            
+                var html_bef16d84a68e1a2733ead7e413507c73 = $(`<div id="html_bef16d84a68e1a2733ead7e413507c73" style="width: 100.0%; height: 100.0%;"><b>Mexico</b><br>저수출·수출유지·소비유지<br>수출비중 변화 +14.4%p<br>민간소비 변화 -1.5%p</div>`)[0];
+                popup_3eef3c9e89768ec43c745613ab760a02.setContent(html_bef16d84a68e1a2733ead7e413507c73);
+            
+        
+
+        circle_marker_e5521f5ae70bd7922038449ba4ec2bd1.bindPopup(popup_3eef3c9e89768ec43c745613ab760a02)
+        ;
+
+        
+    
+    
+            var circle_marker_6e043209ca0798aab518154a3a815894 = L.circleMarker(
+                [42.0024, 21.4361],
+                {"bubblingMouseEvents": true, "color": "#3a9d5d", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#3a9d5d", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(map_301309964672725d1b90bb313cc5887d);
+        
+    
+        var popup_692060a54dbc61696e6e8bbc785fd40f = L.popup({
+  "maxWidth": 220,
+});
+
+        
+            
+                var html_aff0dc46bef751687822745e5fe2a296 = $(`<div id="html_aff0dc46bef751687822745e5fe2a296" style="width: 100.0%; height: 100.0%;"><b>North Macedonia</b><br>저수출·수출↑·소비↓<br>수출비중 변화 +28.6%p<br>민간소비 변화 -10.7%p</div>`)[0];
+                popup_692060a54dbc61696e6e8bbc785fd40f.setContent(html_aff0dc46bef751687822745e5fe2a296);
+            
+        
+
+        circle_marker_6e043209ca0798aab518154a3a815894.bindPopup(popup_692060a54dbc61696e6e8bbc785fd40f)
+        ;
+
+        
+    
+    
+            var circle_marker_715c7c223b74405c98df05d027ebc8e6 = L.circleMarker(
+                [13.5667, -7.50034],
+                {"bubblingMouseEvents": true, "color": "#9fb0c4", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#9fb0c4", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(map_301309964672725d1b90bb313cc5887d);
+        
+    
+        var popup_27223ec8927ca0e3d25971a9ab1f5fa5 = L.popup({
+  "maxWidth": 220,
+});
+
+        
+            
+                var html_0020bba1cb9f9e3e8596f0c100daa6f9 = $(`<div id="html_0020bba1cb9f9e3e8596f0c100daa6f9" style="width: 100.0%; height: 100.0%;"><b>Mali</b><br>저수출·수출유지·소비유지<br>수출비중 변화 +2.1%p<br>민간소비 변화 -0.5%p</div>`)[0];
+                popup_27223ec8927ca0e3d25971a9ab1f5fa5.setContent(html_0020bba1cb9f9e3e8596f0c100daa6f9);
+            
+        
+
+        circle_marker_715c7c223b74405c98df05d027ebc8e6.bindPopup(popup_27223ec8927ca0e3d25971a9ab1f5fa5)
+        ;
+
+        
+    
+    
+            var circle_marker_5d65a3ff241e5ef6c5e4b6de7d5e27ce = L.circleMarker(
+                [42.4602, 19.2595],
+                {"bubblingMouseEvents": true, "color": "#9fb0c4", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#9fb0c4", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(map_301309964672725d1b90bb313cc5887d);
+        
+    
+        var popup_766d1bda5fc76c1aa6769198c95f9e83 = L.popup({
+  "maxWidth": 220,
+});
+
+        
+            
+                var html_9ae6496fb01f3e95bca2df14e3a120dc = $(`<div id="html_9ae6496fb01f3e95bca2df14e3a120dc" style="width: 100.0%; height: 100.0%;"><b>Montenegro</b><br>저수출·수출유지·소비유지<br>수출비중 변화 +3.7%p<br>민간소비 변화 -2.4%p</div>`)[0];
+                popup_766d1bda5fc76c1aa6769198c95f9e83.setContent(html_9ae6496fb01f3e95bca2df14e3a120dc);
+            
+        
+
+        circle_marker_5d65a3ff241e5ef6c5e4b6de7d5e27ce.bindPopup(popup_766d1bda5fc76c1aa6769198c95f9e83)
+        ;
+
+        
+    
+    
+            var circle_marker_387c6d0d6f8cd0938972d328d71edfb8 = L.circleMarker(
+                [47.9129, 106.937],
+                {"bubblingMouseEvents": true, "color": "#2a78b5", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2a78b5", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(map_301309964672725d1b90bb313cc5887d);
+        
+    
+        var popup_d7ce1472e21b6d982883d19ee5665dd9 = L.popup({
+  "maxWidth": 220,
+});
+
+        
+            
+                var html_4437669351ae1ed902221102269fbfa0 = $(`<div id="html_4437669351ae1ed902221102269fbfa0" style="width: 100.0%; height: 100.0%;"><b>Mongolia</b><br>고수출·수출↑·소비↓<br>수출비중 변화 +4.9%p<br>민간소비 변화 -9.0%p</div>`)[0];
+                popup_d7ce1472e21b6d982883d19ee5665dd9.setContent(html_4437669351ae1ed902221102269fbfa0);
+            
+        
+
+        circle_marker_387c6d0d6f8cd0938972d328d71edfb8.bindPopup(popup_d7ce1472e21b6d982883d19ee5665dd9)
+        ;
+
+        
+    
+    
+            var circle_marker_42803db8c470489d9fa66262e81f9e54 = L.circleMarker(
+                [-25.9664, 32.5713],
+                {"bubblingMouseEvents": true, "color": "#9fb0c4", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#9fb0c4", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(map_301309964672725d1b90bb313cc5887d);
+        
+    
+        var popup_755e8f8c2e954af19b174f694a7e30ef = L.popup({
+  "maxWidth": 220,
+});
+
+        
+            
+                var html_db3ca6e8198ce5417d4d3cbb97823ca2 = $(`<div id="html_db3ca6e8198ce5417d4d3cbb97823ca2" style="width: 100.0%; height: 100.0%;"><b>Mozambique</b><br>저수출·수출유지·소비유지<br>수출비중 변화 +17.8%p<br>민간소비 변화 -1.5%p</div>`)[0];
+                popup_755e8f8c2e954af19b174f694a7e30ef.setContent(html_db3ca6e8198ce5417d4d3cbb97823ca2);
+            
+        
+
+        circle_marker_42803db8c470489d9fa66262e81f9e54.bindPopup(popup_755e8f8c2e954af19b174f694a7e30ef)
+        ;
+
+        
+    
+    
+            var circle_marker_fc0944b6934b2beba975544133c1c53a = L.circleMarker(
+                [18.2367, -15.9824],
+                {"bubblingMouseEvents": true, "color": "#3a9d5d", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#3a9d5d", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(map_301309964672725d1b90bb313cc5887d);
+        
+    
+        var popup_96f77ccfe875732809e16a0690f37bd5 = L.popup({
+  "maxWidth": 220,
+});
+
+        
+            
+                var html_888f4ec8f967f52fb35a5c2d540fd51e = $(`<div id="html_888f4ec8f967f52fb35a5c2d540fd51e" style="width: 100.0%; height: 100.0%;"><b>Mauritania</b><br>저수출·수출↑·소비↓<br>수출비중 변화 +9.9%p<br>민간소비 변화 -15.2%p</div>`)[0];
+                popup_96f77ccfe875732809e16a0690f37bd5.setContent(html_888f4ec8f967f52fb35a5c2d540fd51e);
+            
+        
+
+        circle_marker_fc0944b6934b2beba975544133c1c53a.bindPopup(popup_96f77ccfe875732809e16a0690f37bd5)
+        ;
+
+        
+    
+    
+            var circle_marker_93686696934ab303b928171adad4c331 = L.circleMarker(
+                [-20.1605, 57.4977],
+                {"bubblingMouseEvents": true, "color": "#e8833a", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#e8833a", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(map_301309964672725d1b90bb313cc5887d);
+        
+    
+        var popup_49ff32de4decb20f8307ef2dc100c84d = L.popup({
+  "maxWidth": 220,
+});
+
+        
+            
+                var html_f9858786f92e1b38815f8c56f1390238 = $(`<div id="html_f9858786f92e1b38815f8c56f1390238" style="width: 100.0%; height: 100.0%;"><b>Mauritius</b><br>고수출·수출↓·소비↑<br>수출비중 변화 +3.3%p<br>민간소비 변화 +9.0%p</div>`)[0];
+                popup_49ff32de4decb20f8307ef2dc100c84d.setContent(html_f9858786f92e1b38815f8c56f1390238);
+            
+        
+
+        circle_marker_93686696934ab303b928171adad4c331.bindPopup(popup_49ff32de4decb20f8307ef2dc100c84d)
+        ;
+
+        
+    
+    
+            var circle_marker_a28a1ea079d0b4c41d6f989a57091aea = L.circleMarker(
+                [3.12433, 101.684],
+                {"bubblingMouseEvents": true, "color": "#e8833a", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#e8833a", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(map_301309964672725d1b90bb313cc5887d);
+        
+    
+        var popup_f21c80bef5476d58a575b4caaf992185 = L.popup({
+  "maxWidth": 220,
+});
+
+        
+            
+                var html_b41de742582de8f6e0c374889af57b06 = $(`<div id="html_b41de742582de8f6e0c374889af57b06" style="width: 100.0%; height: 100.0%;"><b>Malaysia</b><br>고수출·수출↓·소비↑<br>수출비중 변화 -43.0%p<br>민간소비 변화 +13.4%p</div>`)[0];
+                popup_f21c80bef5476d58a575b4caaf992185.setContent(html_b41de742582de8f6e0c374889af57b06);
+            
+        
+
+        circle_marker_a28a1ea079d0b4c41d6f989a57091aea.bindPopup(popup_f21c80bef5476d58a575b4caaf992185)
+        ;
+
+        
+    
+    
+            var circle_marker_9a54cd02b0983b8bb3018f54b58d9f9e = L.circleMarker(
+                [-22.5648, 17.0931],
+                {"bubblingMouseEvents": true, "color": "#e8833a", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#e8833a", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(map_301309964672725d1b90bb313cc5887d);
+        
+    
+        var popup_23c34d25ce38062d8a6574e0e37d0a92 = L.popup({
+  "maxWidth": 220,
+});
+
+        
+            
+                var html_3598d71a7a6780da9cf1deaf4f5ab46f = $(`<div id="html_3598d71a7a6780da9cf1deaf4f5ab46f" style="width: 100.0%; height: 100.0%;"><b>Namibia</b><br>고수출·수출↓·소비↑<br>수출비중 변화 -7.1%p<br>민간소비 변화 +12.0%p</div>`)[0];
+                popup_23c34d25ce38062d8a6574e0e37d0a92.setContent(html_3598d71a7a6780da9cf1deaf4f5ab46f);
+            
+        
+
+        circle_marker_9a54cd02b0983b8bb3018f54b58d9f9e.bindPopup(popup_23c34d25ce38062d8a6574e0e37d0a92)
+        ;
+
+        
+    
+    
+            var circle_marker_615dadbd9c382d8d7e52b9ebd4cd88b1 = L.circleMarker(
+                [-22.2677, 166.464],
+                {"bubblingMouseEvents": true, "color": "#9fb0c4", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#9fb0c4", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(map_301309964672725d1b90bb313cc5887d);
+        
+    
+        var popup_eed5e3d7338bf183b414184fe7d0639b = L.popup({
+  "maxWidth": 220,
+});
+
+        
+            
+                var html_66e744aa585730ed44b94c8807b49572 = $(`<div id="html_66e744aa585730ed44b94c8807b49572" style="width: 100.0%; height: 100.0%;"><b>New Caledonia</b><br>저수출·수출유지·소비유지<br>수출비중 변화 -3.8%p<br>민간소비 변화 +0.0%p</div>`)[0];
+                popup_eed5e3d7338bf183b414184fe7d0639b.setContent(html_66e744aa585730ed44b94c8807b49572);
+            
+        
+
+        circle_marker_615dadbd9c382d8d7e52b9ebd4cd88b1.bindPopup(popup_eed5e3d7338bf183b414184fe7d0639b)
+        ;
+
+        
+    
+    
+            var circle_marker_68c3bc9cb47da326b6d84698bc088eaf = L.circleMarker(
+                [13.514, 2.1073],
+                {"bubblingMouseEvents": true, "color": "#9fb0c4", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#9fb0c4", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(map_301309964672725d1b90bb313cc5887d);
+        
+    
+        var popup_2ffa95637d0be93bfb3309fd35854c58 = L.popup({
+  "maxWidth": 220,
+});
+
+        
+            
+                var html_387b2b14d9fdbb0dd37847baba6257fe = $(`<div id="html_387b2b14d9fdbb0dd37847baba6257fe" style="width: 100.0%; height: 100.0%;"><b>Niger</b><br>저수출·수출유지·소비유지<br>수출비중 변화 -2.4%p<br>민간소비 변화 -4.8%p</div>`)[0];
+                popup_2ffa95637d0be93bfb3309fd35854c58.setContent(html_387b2b14d9fdbb0dd37847baba6257fe);
+            
+        
+
+        circle_marker_68c3bc9cb47da326b6d84698bc088eaf.bindPopup(popup_2ffa95637d0be93bfb3309fd35854c58)
+        ;
+
+        
+    
+    
+            var circle_marker_6335b0f2dff9d45ae90175ef74915a17 = L.circleMarker(
+                [12.1475, -86.2734],
+                {"bubblingMouseEvents": true, "color": "#3a9d5d", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#3a9d5d", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(map_301309964672725d1b90bb313cc5887d);
+        
+    
+        var popup_02814307ff9ee5d590ec28537db840b9 = L.popup({
+  "maxWidth": 220,
+});
+
+        
+            
+                var html_38d0b52677255b5f522cc8031ee207f7 = $(`<div id="html_38d0b52677255b5f522cc8031ee207f7" style="width: 100.0%; height: 100.0%;"><b>Nicaragua</b><br>저수출·수출↑·소비↓<br>수출비중 변화 +20.1%p<br>민간소비 변화 -12.9%p</div>`)[0];
+                popup_02814307ff9ee5d590ec28537db840b9.setContent(html_38d0b52677255b5f522cc8031ee207f7);
+            
+        
+
+        circle_marker_6335b0f2dff9d45ae90175ef74915a17.bindPopup(popup_02814307ff9ee5d590ec28537db840b9)
+        ;
+
+        
+    
+    
+            var circle_marker_9183b0be5f608f5d78d5fedb7abd951d = L.circleMarker(
+                [52.3738, 4.89095],
+                {"bubblingMouseEvents": true, "color": "#2a78b5", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2a78b5", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(map_301309964672725d1b90bb313cc5887d);
+        
+    
+        var popup_26110bea2ff574992980807aa7c16075 = L.popup({
+  "maxWidth": 220,
+});
+
+        
+            
+                var html_9b8ff04865f1a77f411edfe517a5cc15 = $(`<div id="html_9b8ff04865f1a77f411edfe517a5cc15" style="width: 100.0%; height: 100.0%;"><b>Netherlands</b><br>고수출·수출↑·소비↓<br>수출비중 변화 +22.0%p<br>민간소비 변화 -4.4%p</div>`)[0];
+                popup_26110bea2ff574992980807aa7c16075.setContent(html_9b8ff04865f1a77f411edfe517a5cc15);
+            
+        
+
+        circle_marker_9183b0be5f608f5d78d5fedb7abd951d.bindPopup(popup_26110bea2ff574992980807aa7c16075)
+        ;
+
+        
+    
+    
+            var circle_marker_6630b973e118f254928e3988813ff073 = L.circleMarker(
+                [59.9138, 10.7387],
+                {"bubblingMouseEvents": true, "color": "#9fb0c4", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#9fb0c4", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(map_301309964672725d1b90bb313cc5887d);
+        
+    
+        var popup_5f86b22208330def1f7e07677429c539 = L.popup({
+  "maxWidth": 220,
+});
+
+        
+            
+                var html_b27bba8bff1d824fe906157fc9abb26e = $(`<div id="html_b27bba8bff1d824fe906157fc9abb26e" style="width: 100.0%; height: 100.0%;"><b>Norway</b><br>저수출·수출유지·소비유지<br>수출비중 변화 -3.2%p<br>민간소비 변화 -0.4%p</div>`)[0];
+                popup_5f86b22208330def1f7e07677429c539.setContent(html_b27bba8bff1d824fe906157fc9abb26e);
+            
+        
+
+        circle_marker_6630b973e118f254928e3988813ff073.bindPopup(popup_5f86b22208330def1f7e07677429c539)
+        ;
+
+        
+    
+    
+            var circle_marker_c8d9b26b3932e66b7027332ce9426e06 = L.circleMarker(
+                [27.6939, 85.3157],
+                {"bubblingMouseEvents": true, "color": "#9fb0c4", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#9fb0c4", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(map_301309964672725d1b90bb313cc5887d);
+        
+    
+        var popup_cb1ee38b964f1b69475b99c9bd33cfbd = L.popup({
+  "maxWidth": 220,
+});
+
+        
+            
+                var html_fbd7aacc4a4696cda5e1ba09be0d19be = $(`<div id="html_fbd7aacc4a4696cda5e1ba09be0d19be" style="width: 100.0%; height: 100.0%;"><b>Nepal</b><br>저수출·수출유지·소비유지<br>수출비중 변화 -10.0%p<br>민간소비 변화 +2.4%p</div>`)[0];
+                popup_cb1ee38b964f1b69475b99c9bd33cfbd.setContent(html_fbd7aacc4a4696cda5e1ba09be0d19be);
+            
+        
+
+        circle_marker_c8d9b26b3932e66b7027332ce9426e06.bindPopup(popup_cb1ee38b964f1b69475b99c9bd33cfbd)
+        ;
+
+        
+    
+    
+            var circle_marker_37e0b54e8844e148ba9d763cdf83c877 = L.circleMarker(
+                [-41.2865, 174.776],
+                {"bubblingMouseEvents": true, "color": "#9fb0c4", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#9fb0c4", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(map_301309964672725d1b90bb313cc5887d);
+        
+    
+        var popup_bfe34ce7903f369c5c6c98ba69ecf8c0 = L.popup({
+  "maxWidth": 220,
+});
+
+        
+            
+                var html_2f0423f47b3d3097273eafef2176728c = $(`<div id="html_2f0423f47b3d3097273eafef2176728c" style="width: 100.0%; height: 100.0%;"><b>New Zealand</b><br>저수출·수출유지·소비유지<br>수출비중 변화 -6.2%p<br>민간소비 변화 -0.0%p</div>`)[0];
+                popup_bfe34ce7903f369c5c6c98ba69ecf8c0.setContent(html_2f0423f47b3d3097273eafef2176728c);
+            
+        
+
+        circle_marker_37e0b54e8844e148ba9d763cdf83c877.bindPopup(popup_bfe34ce7903f369c5c6c98ba69ecf8c0)
+        ;
+
+        
+    
+    
+            var circle_marker_8a3d777b14d19095d3fa38ad80153c23 = L.circleMarker(
+                [23.6105, 58.5874],
+                {"bubblingMouseEvents": true, "color": "#e8833a", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#e8833a", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(map_301309964672725d1b90bb313cc5887d);
+        
+    
+        var popup_0f693b53a697dbd8447dfb4abc95b648 = L.popup({
+  "maxWidth": 220,
+});
+
+        
+            
+                var html_36e78f47cfded9403976cea6f9f8e9f4 = $(`<div id="html_36e78f47cfded9403976cea6f9f8e9f4" style="width: 100.0%; height: 100.0%;"><b>Oman</b><br>고수출·수출↓·소비↑<br>수출비중 변화 -0.9%p<br>민간소비 변화 +5.0%p</div>`)[0];
+                popup_0f693b53a697dbd8447dfb4abc95b648.setContent(html_36e78f47cfded9403976cea6f9f8e9f4);
+            
+        
+
+        circle_marker_8a3d777b14d19095d3fa38ad80153c23.bindPopup(popup_0f693b53a697dbd8447dfb4abc95b648)
+        ;
+
+        
+    
+    
+            var circle_marker_4a055c7f81ba66aaa04d485d8ecdd531 = L.circleMarker(
+                [30.5167, 72.8],
+                {"bubblingMouseEvents": true, "color": "#9fb0c4", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#9fb0c4", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(map_301309964672725d1b90bb313cc5887d);
+        
+    
+        var popup_3f5210ca3753990cd0f28d43e56b8208 = L.popup({
+  "maxWidth": 220,
+});
+
+        
+            
+                var html_f390e8aeeb4615b25c7179ab178ddb77 = $(`<div id="html_f390e8aeeb4615b25c7179ab178ddb77" style="width: 100.0%; height: 100.0%;"><b>Pakistan</b><br>저수출·수출유지·소비유지<br>수출비중 변화 -2.2%p<br>민간소비 변화 +5.5%p</div>`)[0];
+                popup_3f5210ca3753990cd0f28d43e56b8208.setContent(html_f390e8aeeb4615b25c7179ab178ddb77);
+            
+        
+
+        circle_marker_4a055c7f81ba66aaa04d485d8ecdd531.bindPopup(popup_3f5210ca3753990cd0f28d43e56b8208)
+        ;
+
+        
+    
+    
+            var circle_marker_0dccd544e0fa64b88b124414e2b6d8fb = L.circleMarker(
+                [8.99427, -79.5188],
+                {"bubblingMouseEvents": true, "color": "#e8833a", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#e8833a", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(map_301309964672725d1b90bb313cc5887d);
+        
+    
+        var popup_ede66163b5606b72fec2cbc92db094b0 = L.popup({
+  "maxWidth": 220,
+});
+
+        
+            
+                var html_93985d3f6b3abb0eb8bbc37cfaa26282 = $(`<div id="html_93985d3f6b3abb0eb8bbc37cfaa26282" style="width: 100.0%; height: 100.0%;"><b>Panama</b><br>고수출·수출↓·소비↑<br>수출비중 변화 -23.9%p<br>민간소비 변화 -10.4%p</div>`)[0];
+                popup_ede66163b5606b72fec2cbc92db094b0.setContent(html_93985d3f6b3abb0eb8bbc37cfaa26282);
+            
+        
+
+        circle_marker_0dccd544e0fa64b88b124414e2b6d8fb.bindPopup(popup_ede66163b5606b72fec2cbc92db094b0)
+        ;
+
+        
+    
+    
+            var circle_marker_22b67754787d10135d71d4892d59db77 = L.circleMarker(
+                [-12.0931, -77.0465],
+                {"bubblingMouseEvents": true, "color": "#9fb0c4", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#9fb0c4", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(map_301309964672725d1b90bb313cc5887d);
+        
+    
+        var popup_35dbbb33a27c5ef0ad64388691abcec8 = L.popup({
+  "maxWidth": 220,
+});
+
+        
+            
+                var html_6beb37e21ee2fb99cfccd726cd9baf65 = $(`<div id="html_6beb37e21ee2fb99cfccd726cd9baf65" style="width: 100.0%; height: 100.0%;"><b>Peru</b><br>저수출·수출유지·소비유지<br>수출비중 변화 +2.9%p<br>민간소비 변화 -3.5%p</div>`)[0];
+                popup_35dbbb33a27c5ef0ad64388691abcec8.setContent(html_6beb37e21ee2fb99cfccd726cd9baf65);
+            
+        
+
+        circle_marker_22b67754787d10135d71d4892d59db77.bindPopup(popup_35dbbb33a27c5ef0ad64388691abcec8)
+        ;
+
+        
+    
+    
+            var circle_marker_5880aed7b1ae491376bb67a2371ef552 = L.circleMarker(
+                [14.5515, 121.035],
+                {"bubblingMouseEvents": true, "color": "#e8833a", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#e8833a", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(map_301309964672725d1b90bb313cc5887d);
+        
+    
+        var popup_e6e6039ef324be6dfd681b5fa92f5660 = L.popup({
+  "maxWidth": 220,
+});
+
+        
+            
+                var html_e42d1cba12531288a178d17ad66171b9 = $(`<div id="html_e42d1cba12531288a178d17ad66171b9" style="width: 100.0%; height: 100.0%;"><b>Philippines</b><br>고수출·수출↓·소비↑<br>수출비중 변화 -13.5%p<br>민간소비 변화 +1.1%p</div>`)[0];
+                popup_e6e6039ef324be6dfd681b5fa92f5660.setContent(html_e42d1cba12531288a178d17ad66171b9);
+            
+        
+
+        circle_marker_5880aed7b1ae491376bb67a2371ef552.bindPopup(popup_e6e6039ef324be6dfd681b5fa92f5660)
+        ;
+
+        
+    
+    
+            var circle_marker_2dce3162491b36abe12cacda05592430 = L.circleMarker(
+                [52.26, 21.02],
+                {"bubblingMouseEvents": true, "color": "#2a78b5", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2a78b5", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(map_301309964672725d1b90bb313cc5887d);
+        
+    
+        var popup_d2088aa28bacebaeff9a421c67d8aa28 = L.popup({
+  "maxWidth": 220,
+});
+
+        
+            
+                var html_a979c38381112ce09011ea7ea0cf1805 = $(`<div id="html_a979c38381112ce09011ea7ea0cf1805" style="width: 100.0%; height: 100.0%;"><b>Poland</b><br>고수출·수출↑·소비↓<br>수출비중 변화 +21.9%p<br>민간소비 변화 -5.5%p</div>`)[0];
+                popup_d2088aa28bacebaeff9a421c67d8aa28.setContent(html_a979c38381112ce09011ea7ea0cf1805);
+            
+        
+
+        circle_marker_2dce3162491b36abe12cacda05592430.bindPopup(popup_d2088aa28bacebaeff9a421c67d8aa28)
+        ;
+
+        
+    
+    
+            var circle_marker_9f289e4271ab944f81a7150fb14b9864 = L.circleMarker(
+                [18.23, -66.0],
+                {"bubblingMouseEvents": true, "color": "#e8833a", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#e8833a", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(map_301309964672725d1b90bb313cc5887d);
+        
+    
+        var popup_b033d42fe483adaafc1f762d156c51d4 = L.popup({
+  "maxWidth": 220,
+});
+
+        
+            
+                var html_f0f2ede1fa699b0c962d51d31c8f6319 = $(`<div id="html_f0f2ede1fa699b0c962d51d31c8f6319" style="width: 100.0%; height: 100.0%;"><b>Puerto Rico (US)</b><br>고수출·수출↓·소비↑<br>수출비중 변화 -7.8%p<br>민간소비 변화 +11.7%p</div>`)[0];
+                popup_b033d42fe483adaafc1f762d156c51d4.setContent(html_f0f2ede1fa699b0c962d51d31c8f6319);
+            
+        
+
+        circle_marker_9f289e4271ab944f81a7150fb14b9864.bindPopup(popup_b033d42fe483adaafc1f762d156c51d4)
+        ;
+
+        
+    
+    
+            var circle_marker_20dfe2fa8ed3843407b91147ad8446b4 = L.circleMarker(
+                [38.7072, -9.13552],
+                {"bubblingMouseEvents": true, "color": "#9fb0c4", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#9fb0c4", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(map_301309964672725d1b90bb313cc5887d);
+        
+    
+        var popup_e19a98a20e3a186b39865a14eef9116b = L.popup({
+  "maxWidth": 220,
+});
+
+        
+            
+                var html_d351ac4e37813bc640c433ae6e73eade = $(`<div id="html_d351ac4e37813bc640c433ae6e73eade" style="width: 100.0%; height: 100.0%;"><b>Portugal</b><br>저수출·수출유지·소비유지<br>수출비중 변화 +15.0%p<br>민간소비 변화 -0.1%p</div>`)[0];
+                popup_e19a98a20e3a186b39865a14eef9116b.setContent(html_d351ac4e37813bc640c433ae6e73eade);
+            
+        
+
+        circle_marker_20dfe2fa8ed3843407b91147ad8446b4.bindPopup(popup_e19a98a20e3a186b39865a14eef9116b)
+        ;
+
+        
+    
+    
+            var circle_marker_5dbe362bd04f18bb89e67600466979c8 = L.circleMarker(
+                [-25.3005, -57.6362],
+                {"bubblingMouseEvents": true, "color": "#e8833a", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#e8833a", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(map_301309964672725d1b90bb313cc5887d);
+        
+    
+        var popup_4eff8a5a3845d8cec784b6156f7572d8 = L.popup({
+  "maxWidth": 220,
+});
+
+        
+            
+                var html_dfbdac00cf39eb2127c723aca1551628 = $(`<div id="html_dfbdac00cf39eb2127c723aca1551628" style="width: 100.0%; height: 100.0%;"><b>Paraguay</b><br>고수출·수출↓·소비↑<br>수출비중 변화 -8.5%p<br>민간소비 변화 +2.7%p</div>`)[0];
+                popup_4eff8a5a3845d8cec784b6156f7572d8.setContent(html_dfbdac00cf39eb2127c723aca1551628);
+            
+        
+
+        circle_marker_5dbe362bd04f18bb89e67600466979c8.bindPopup(popup_4eff8a5a3845d8cec784b6156f7572d8)
+        ;
+
+        
+    
+    
+            var circle_marker_7a5825aaecefabc3edad1dcc443606a9 = L.circleMarker(
+                [25.2948, 51.5082],
+                {"bubblingMouseEvents": true, "color": "#e8833a", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#e8833a", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(map_301309964672725d1b90bb313cc5887d);
+        
+    
+        var popup_295aba797840d0e770b6a445cf946ad2 = L.popup({
+  "maxWidth": 220,
+});
+
+        
+            
+                var html_7a50aea119ec09a2c6df98b308f6cc9a = $(`<div id="html_7a50aea119ec09a2c6df98b308f6cc9a" style="width: 100.0%; height: 100.0%;"><b>Qatar</b><br>고수출·수출↓·소비↑<br>수출비중 변화 -6.7%p<br>민간소비 변화 +6.2%p</div>`)[0];
+                popup_295aba797840d0e770b6a445cf946ad2.setContent(html_7a50aea119ec09a2c6df98b308f6cc9a);
+            
+        
+
+        circle_marker_7a5825aaecefabc3edad1dcc443606a9.bindPopup(popup_295aba797840d0e770b6a445cf946ad2)
+        ;
+
+        
+    
+    
+            var circle_marker_1a50fe3777521a64e94337a4151a5118 = L.circleMarker(
+                [44.4479, 26.0979],
+                {"bubblingMouseEvents": true, "color": "#3a9d5d", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#3a9d5d", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(map_301309964672725d1b90bb313cc5887d);
+        
+    
+        var popup_c5ed2fe24bc458e1412d5aab7db30c3f = L.popup({
+  "maxWidth": 220,
+});
+
+        
+            
+                var html_a1d034a164c4fdc52361543114753547 = $(`<div id="html_a1d034a164c4fdc52361543114753547" style="width: 100.0%; height: 100.0%;"><b>Romania</b><br>저수출·수출↑·소비↓<br>수출비중 변화 +17.0%p<br>민간소비 변화 -6.8%p</div>`)[0];
+                popup_c5ed2fe24bc458e1412d5aab7db30c3f.setContent(html_a1d034a164c4fdc52361543114753547);
+            
+        
+
+        circle_marker_1a50fe3777521a64e94337a4151a5118.bindPopup(popup_c5ed2fe24bc458e1412d5aab7db30c3f)
+        ;
+
+        
+    
+    
+            var circle_marker_8068971ff26585bf2e5304749b6de95a = L.circleMarker(
+                [55.7558, 37.6176],
+                {"bubblingMouseEvents": true, "color": "#9fb0c4", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#9fb0c4", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(map_301309964672725d1b90bb313cc5887d);
+        
+    
+        var popup_6a87463cad92db3705ffe70fc82154dc = L.popup({
+  "maxWidth": 220,
+});
+
+        
+            
+                var html_5e3ce4a2d0d2044af7b23621a42177eb = $(`<div id="html_5e3ce4a2d0d2044af7b23621a42177eb" style="width: 100.0%; height: 100.0%;"><b>Russian Federation</b><br>저수출·수출유지·소비유지<br>수출비중 변화 -8.5%p<br>민간소비 변화 +1.4%p</div>`)[0];
+                popup_6a87463cad92db3705ffe70fc82154dc.setContent(html_5e3ce4a2d0d2044af7b23621a42177eb);
+            
+        
+
+        circle_marker_8068971ff26585bf2e5304749b6de95a.bindPopup(popup_6a87463cad92db3705ffe70fc82154dc)
+        ;
+
+        
+    
+    
+            var circle_marker_b70a0d5887e1896b96adf31aa010eada = L.circleMarker(
+                [-1.95325, 30.0587],
+                {"bubblingMouseEvents": true, "color": "#9fb0c4", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#9fb0c4", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(map_301309964672725d1b90bb313cc5887d);
+        
+    
+        var popup_a5e23ce818ab9db691e4797fc3272431 = L.popup({
+  "maxWidth": 220,
+});
+
+        
+            
+                var html_e7ed2fab8f5211d45c18341629156017 = $(`<div id="html_e7ed2fab8f5211d45c18341629156017" style="width: 100.0%; height: 100.0%;"><b>Rwanda</b><br>저수출·수출유지·소비유지<br>수출비중 변화 +11.6%p<br>민간소비 변화 +1.9%p</div>`)[0];
+                popup_a5e23ce818ab9db691e4797fc3272431.setContent(html_e7ed2fab8f5211d45c18341629156017);
+            
+        
+
+        circle_marker_b70a0d5887e1896b96adf31aa010eada.bindPopup(popup_a5e23ce818ab9db691e4797fc3272431)
+        ;
+
+        
+    
+    
+            var circle_marker_f545c4cb22486cd292d9907463cd43a6 = L.circleMarker(
+                [24.6748, 46.6977],
+                {"bubblingMouseEvents": true, "color": "#e8833a", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#e8833a", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(map_301309964672725d1b90bb313cc5887d);
+        
+    
+        var popup_e427eb2a6f8a21b061c480ffc360c272 = L.popup({
+  "maxWidth": 220,
+});
+
+        
+            
+                var html_9a4de4a8018f73baaa8fc0529594da04 = $(`<div id="html_9a4de4a8018f73baaa8fc0529594da04" style="width: 100.0%; height: 100.0%;"><b>Saudi Arabia</b><br>고수출·수출↓·소비↑<br>수출비중 변화 -18.6%p<br>민간소비 변화 +12.6%p</div>`)[0];
+                popup_e427eb2a6f8a21b061c480ffc360c272.setContent(html_9a4de4a8018f73baaa8fc0529594da04);
+            
+        
+
+        circle_marker_f545c4cb22486cd292d9907463cd43a6.bindPopup(popup_e427eb2a6f8a21b061c480ffc360c272)
+        ;
+
+        
+    
+    
+            var circle_marker_23f6d765efd6e8caeffe8728b2b3e114 = L.circleMarker(
+                [15.5932, 32.5363],
+                {"bubblingMouseEvents": true, "color": "#e8833a", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#e8833a", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(map_301309964672725d1b90bb313cc5887d);
+        
+    
+        var popup_e7260fff7ee5752eddff4c3757d8ba9d = L.popup({
+  "maxWidth": 220,
+});
+
+        
+            
+                var html_820f1decaa01bb76b04feb6fd2cae8cd = $(`<div id="html_820f1decaa01bb76b04feb6fd2cae8cd" style="width: 100.0%; height: 100.0%;"><b>Sudan</b><br>고수출·수출↓·소비↑<br>수출비중 변화 -9.1%p<br>민간소비 변화 +26.8%p</div>`)[0];
+                popup_e7260fff7ee5752eddff4c3757d8ba9d.setContent(html_820f1decaa01bb76b04feb6fd2cae8cd);
+            
+        
+
+        circle_marker_23f6d765efd6e8caeffe8728b2b3e114.bindPopup(popup_e7260fff7ee5752eddff4c3757d8ba9d)
+        ;
+
+        
+    
+    
+            var circle_marker_ca6ef1f20d5fffc513e306b3e22f78fc = L.circleMarker(
+                [14.7247, -17.4734],
+                {"bubblingMouseEvents": true, "color": "#3a9d5d", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#3a9d5d", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(map_301309964672725d1b90bb313cc5887d);
+        
+    
+        var popup_bec57a2e490e0b89297026b6ba2ad654 = L.popup({
+  "maxWidth": 220,
+});
+
+        
+            
+                var html_ac5c5634515a5b9c75fd35f83782143d = $(`<div id="html_ac5c5634515a5b9c75fd35f83782143d" style="width: 100.0%; height: 100.0%;"><b>Senegal</b><br>저수출·수출↑·소비↓<br>수출비중 변화 +4.3%p<br>민간소비 변화 -10.3%p</div>`)[0];
+                popup_bec57a2e490e0b89297026b6ba2ad654.setContent(html_ac5c5634515a5b9c75fd35f83782143d);
+            
+        
+
+        circle_marker_ca6ef1f20d5fffc513e306b3e22f78fc.bindPopup(popup_bec57a2e490e0b89297026b6ba2ad654)
+        ;
+
+        
+    
+    
+            var circle_marker_e9a51559e743814a9f50b3a8ea17c3ef = L.circleMarker(
+                [8.4821, -13.2134],
+                {"bubblingMouseEvents": true, "color": "#9fb0c4", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#9fb0c4", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(map_301309964672725d1b90bb313cc5887d);
+        
+    
+        var popup_ad57224c34b369455cb5395ea52a2fd1 = L.popup({
+  "maxWidth": 220,
+});
+
+        
+            
+                var html_10a334b00416195551f35d2f4302aaf7 = $(`<div id="html_10a334b00416195551f35d2f4302aaf7" style="width: 100.0%; height: 100.0%;"><b>Sierra Leone</b><br>저수출·수출유지·소비유지<br>수출비중 변화 +1.3%p<br>민간소비 변화 -1.3%p</div>`)[0];
+                popup_ad57224c34b369455cb5395ea52a2fd1.setContent(html_10a334b00416195551f35d2f4302aaf7);
+            
+        
+
+        circle_marker_e9a51559e743814a9f50b3a8ea17c3ef.bindPopup(popup_ad57224c34b369455cb5395ea52a2fd1)
+        ;
+
+        
+    
+    
+            var circle_marker_905081ef1ac0271ab5beef352288e481 = L.circleMarker(
+                [13.7034, -89.2073],
+                {"bubblingMouseEvents": true, "color": "#9fb0c4", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#9fb0c4", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(map_301309964672725d1b90bb313cc5887d);
+        
+    
+        var popup_aebcbf58bee0849c01a95f70b2411f95 = L.popup({
+  "maxWidth": 220,
+});
+
+        
+            
+                var html_928613e4eeb75857c10e01f3b67a3c0f = $(`<div id="html_928613e4eeb75857c10e01f3b67a3c0f" style="width: 100.0%; height: 100.0%;"><b>El Salvador</b><br>저수출·수출유지·소비유지<br>수출비중 변화 +3.1%p<br>민간소비 변화 -3.8%p</div>`)[0];
+                popup_aebcbf58bee0849c01a95f70b2411f95.setContent(html_928613e4eeb75857c10e01f3b67a3c0f);
+            
+        
+
+        circle_marker_905081ef1ac0271ab5beef352288e481.bindPopup(popup_aebcbf58bee0849c01a95f70b2411f95)
+        ;
+
+        
+    
+    
+            var circle_marker_05040bdaae11f7ecb7484524563202f6 = L.circleMarker(
+                [44.8024, 20.4656],
+                {"bubblingMouseEvents": true, "color": "#3a9d5d", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#3a9d5d", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(map_301309964672725d1b90bb313cc5887d);
+        
+    
+        var popup_f0ef58bbe0afadb3c8a1fe6fd0bde342 = L.popup({
+  "maxWidth": 220,
+});
+
+        
+            
+                var html_bd9f7e43b139b53b3f63f609c8217c3b = $(`<div id="html_bd9f7e43b139b53b3f63f609c8217c3b" style="width: 100.0%; height: 100.0%;"><b>Serbia</b><br>저수출·수출↑·소비↓<br>수출비중 변화 +28.7%p<br>민간소비 변화 -6.2%p</div>`)[0];
+                popup_f0ef58bbe0afadb3c8a1fe6fd0bde342.setContent(html_bd9f7e43b139b53b3f63f609c8217c3b);
+            
+        
+
+        circle_marker_05040bdaae11f7ecb7484524563202f6.bindPopup(popup_f0ef58bbe0afadb3c8a1fe6fd0bde342)
+        ;
+
+        
+    
+    
+            var circle_marker_9914f353c46891d1647b89d334a3a17a = L.circleMarker(
+                [48.1484, 17.1073],
+                {"bubblingMouseEvents": true, "color": "#2a78b5", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2a78b5", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(map_301309964672725d1b90bb313cc5887d);
+        
+    
+        var popup_514e42a79868826d43fff80c1bdae99d = L.popup({
+  "maxWidth": 220,
+});
+
+        
+            
+                var html_90e64aa41d32f0a7ac4df4d2078753bd = $(`<div id="html_90e64aa41d32f0a7ac4df4d2078753bd" style="width: 100.0%; height: 100.0%;"><b>Slovak Republic</b><br>고수출·수출↑·소비↓<br>수출비중 변화 +25.2%p<br>민간소비 변화 +2.8%p</div>`)[0];
+                popup_514e42a79868826d43fff80c1bdae99d.setContent(html_90e64aa41d32f0a7ac4df4d2078753bd);
+            
+        
+
+        circle_marker_9914f353c46891d1647b89d334a3a17a.bindPopup(popup_514e42a79868826d43fff80c1bdae99d)
+        ;
+
+        
+    
+    
+            var circle_marker_36c76868297189d63a749bd0ddee4147 = L.circleMarker(
+                [46.0546, 14.5044],
+                {"bubblingMouseEvents": true, "color": "#2a78b5", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2a78b5", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(map_301309964672725d1b90bb313cc5887d);
+        
+    
+        var popup_faa502104a8f446efaffdb5bde65e154 = L.popup({
+  "maxWidth": 220,
+});
+
+        
+            
+                var html_0e4713cb273ceb5e8286965b9a9f5c5c = $(`<div id="html_0e4713cb273ceb5e8286965b9a9f5c5c" style="width: 100.0%; height: 100.0%;"><b>Slovenia</b><br>고수출·수출↑·소비↓<br>수출비중 변화 +27.0%p<br>민간소비 변화 -1.4%p</div>`)[0];
+                popup_faa502104a8f446efaffdb5bde65e154.setContent(html_0e4713cb273ceb5e8286965b9a9f5c5c);
+            
+        
+
+        circle_marker_36c76868297189d63a749bd0ddee4147.bindPopup(popup_faa502104a8f446efaffdb5bde65e154)
+        ;
+
+        
+    
+    
+            var circle_marker_8a4b55deedf324d1f0599fb6c1f7819f = L.circleMarker(
+                [59.3327, 18.0645],
+                {"bubblingMouseEvents": true, "color": "#9fb0c4", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#9fb0c4", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(map_301309964672725d1b90bb313cc5887d);
+        
+    
+        var popup_9ad6c7cd9fd5ca71273bcd039efa01bf = L.popup({
+  "maxWidth": 220,
+});
+
+        
+            
+                var html_b252bc469921827e5dce4535955c19c1 = $(`<div id="html_b252bc469921827e5dce4535955c19c1" style="width: 100.0%; height: 100.0%;"><b>Sweden</b><br>저수출·수출유지·소비유지<br>수출비중 변화 +3.9%p<br>민간소비 변화 -1.3%p</div>`)[0];
+                popup_9ad6c7cd9fd5ca71273bcd039efa01bf.setContent(html_b252bc469921827e5dce4535955c19c1);
+            
+        
+
+        circle_marker_8a4b55deedf324d1f0599fb6c1f7819f.bindPopup(popup_9ad6c7cd9fd5ca71273bcd039efa01bf)
+        ;
+
+        
+    
+    
+            var circle_marker_dd25bcb71275ae6b7929af01600b46b2 = L.circleMarker(
+                [-4.6309, 55.4466],
+                {"bubblingMouseEvents": true, "color": "#e8833a", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#e8833a", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(map_301309964672725d1b90bb313cc5887d);
+        
+    
+        var popup_687c9756ca4d0490b97d9f2a569552a6 = L.popup({
+  "maxWidth": 220,
+});
+
+        
+            
+                var html_f4b79aaaa2f02df58da892c9a7670d40 = $(`<div id="html_f4b79aaaa2f02df58da892c9a7670d40" style="width: 100.0%; height: 100.0%;"><b>Seychelles</b><br>고수출·수출↓·소비↑<br>수출비중 변화 +3.9%p<br>민간소비 변화 +32.4%p</div>`)[0];
+                popup_687c9756ca4d0490b97d9f2a569552a6.setContent(html_f4b79aaaa2f02df58da892c9a7670d40);
+            
+        
+
+        circle_marker_dd25bcb71275ae6b7929af01600b46b2.bindPopup(popup_687c9756ca4d0490b97d9f2a569552a6)
+        ;
+
+        
+    
+    
+            var circle_marker_e0ad1d964e68383b8fb6e34fbb780332 = L.circleMarker(
+                [12.1048, 15.0445],
+                {"bubblingMouseEvents": true, "color": "#3a9d5d", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#3a9d5d", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(map_301309964672725d1b90bb313cc5887d);
+        
+    
+        var popup_e5f2b524bfde619aeacb9458d6c4eb2d = L.popup({
+  "maxWidth": 220,
+});
+
+        
+            
+                var html_a391758004a014ffc89b6c076cf27bc7 = $(`<div id="html_a391758004a014ffc89b6c076cf27bc7" style="width: 100.0%; height: 100.0%;"><b>Chad</b><br>저수출·수출↑·소비↓<br>수출비중 변화 -6.0%p<br>민간소비 변화 -15.1%p</div>`)[0];
+                popup_e5f2b524bfde619aeacb9458d6c4eb2d.setContent(html_a391758004a014ffc89b6c076cf27bc7);
+            
+        
+
+        circle_marker_e0ad1d964e68383b8fb6e34fbb780332.bindPopup(popup_e5f2b524bfde619aeacb9458d6c4eb2d)
+        ;
+
+        
+    
+    
+            var circle_marker_f98fc2ce4087d599d6dc2c0ca6e02114 = L.circleMarker(
+                [6.1228, 1.2255],
+                {"bubblingMouseEvents": true, "color": "#9fb0c4", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#9fb0c4", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(map_301309964672725d1b90bb313cc5887d);
+        
+    
+        var popup_60583df8b14ca83f1d754f8584cbd43a = L.popup({
+  "maxWidth": 220,
+});
+
+        
+            
+                var html_1471725c42550ee4aa51c24593f5c564 = $(`<div id="html_1471725c42550ee4aa51c24593f5c564" style="width: 100.0%; height: 100.0%;"><b>Togo</b><br>저수출·수출유지·소비유지<br>수출비중 변화 +1.5%p<br>민간소비 변화 +3.5%p</div>`)[0];
+                popup_60583df8b14ca83f1d754f8584cbd43a.setContent(html_1471725c42550ee4aa51c24593f5c564);
+            
+        
+
+        circle_marker_f98fc2ce4087d599d6dc2c0ca6e02114.bindPopup(popup_60583df8b14ca83f1d754f8584cbd43a)
+        ;
+
+        
+    
+    
+            var circle_marker_c078c8af0a377aa53a4f3e9f6bef8bed = L.circleMarker(
+                [13.7308, 100.521],
+                {"bubblingMouseEvents": true, "color": "#e8833a", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#e8833a", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(map_301309964672725d1b90bb313cc5887d);
+        
+    
+        var popup_f67a118276e8345fb0fc1f9fe143ac4e = L.popup({
+  "maxWidth": 220,
+});
+
+        
+            
+                var html_253a21d943cfc12726aacb20377641d7 = $(`<div id="html_253a21d943cfc12726aacb20377641d7" style="width: 100.0%; height: 100.0%;"><b>Thailand</b><br>고수출·수출↓·소비↑<br>수출비중 변화 -2.9%p<br>민간소비 변화 -3.2%p</div>`)[0];
+                popup_f67a118276e8345fb0fc1f9fe143ac4e.setContent(html_253a21d943cfc12726aacb20377641d7);
+            
+        
+
+        circle_marker_c078c8af0a377aa53a4f3e9f6bef8bed.bindPopup(popup_f67a118276e8345fb0fc1f9fe143ac4e)
+        ;
+
+        
+    
+    
+            var circle_marker_86f610887ee04c32ebd816777c3177f0 = L.circleMarker(
+                [38.5878, 68.7864],
+                {"bubblingMouseEvents": true, "color": "#e8833a", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#e8833a", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(map_301309964672725d1b90bb313cc5887d);
+        
+    
+        var popup_5be652b49dce4e7dda2ae044b9f49a90 = L.popup({
+  "maxWidth": 220,
+});
+
+        
+            
+                var html_456fada84331791b456dea49fa55b698 = $(`<div id="html_456fada84331791b456dea49fa55b698" style="width: 100.0%; height: 100.0%;"><b>Tajikistan</b><br>고수출·수출↓·소비↑<br>수출비중 변화 -45.8%p<br>민간소비 변화 -6.1%p</div>`)[0];
+                popup_5be652b49dce4e7dda2ae044b9f49a90.setContent(html_456fada84331791b456dea49fa55b698);
+            
+        
+
+        circle_marker_86f610887ee04c32ebd816777c3177f0.bindPopup(popup_5be652b49dce4e7dda2ae044b9f49a90)
+        ;
+
+        
+    
+    
+            var circle_marker_c3efc3c0e05384cc7575fe9ef57c856a = L.circleMarker(
+                [-8.56667, 125.567],
+                {"bubblingMouseEvents": true, "color": "#3a9d5d", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#3a9d5d", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(map_301309964672725d1b90bb313cc5887d);
+        
+    
+        var popup_ee16d7f7119b6a7e20ea366e3a01e6ab = L.popup({
+  "maxWidth": 220,
+});
+
+        
+            
+                var html_4e0b45c048f4ce0e165abf65e242e5bb = $(`<div id="html_4e0b45c048f4ce0e165abf65e242e5bb" style="width: 100.0%; height: 100.0%;"><b>Timor-Leste</b><br>저수출·수출↑·소비↓<br>수출비중 변화 +17.5%p<br>민간소비 변화 -33.4%p</div>`)[0];
+                popup_ee16d7f7119b6a7e20ea366e3a01e6ab.setContent(html_4e0b45c048f4ce0e165abf65e242e5bb);
+            
+        
+
+        circle_marker_c3efc3c0e05384cc7575fe9ef57c856a.bindPopup(popup_ee16d7f7119b6a7e20ea366e3a01e6ab)
+        ;
+
+        
+    
+    
+            var circle_marker_3537fe1241c5fe98210d4461e896b13a = L.circleMarker(
+                [-21.136, -175.216],
+                {"bubblingMouseEvents": true, "color": "#9fb0c4", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#9fb0c4", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(map_301309964672725d1b90bb313cc5887d);
+        
+    
+        var popup_b7c7062768c81bbdc1302834326c88bb = L.popup({
+  "maxWidth": 220,
+});
+
+        
+            
+                var html_b9aa5baead30b26191609e41744c348d = $(`<div id="html_b9aa5baead30b26191609e41744c348d" style="width: 100.0%; height: 100.0%;"><b>Tonga</b><br>저수출·수출유지·소비유지<br>수출비중 변화 +2.0%p<br>민간소비 변화 +0.3%p</div>`)[0];
+                popup_b7c7062768c81bbdc1302834326c88bb.setContent(html_b9aa5baead30b26191609e41744c348d);
+            
+        
+
+        circle_marker_3537fe1241c5fe98210d4461e896b13a.bindPopup(popup_b7c7062768c81bbdc1302834326c88bb)
+        ;
+
+        
+    
+    
+            var circle_marker_4342376e662b5485cfeee53739c42f07 = L.circleMarker(
+                [36.7899, 10.21],
+                {"bubblingMouseEvents": true, "color": "#e8833a", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#e8833a", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(map_301309964672725d1b90bb313cc5887d);
+        
+    
+        var popup_b6c8cf32676e392281a619bef938c150 = L.popup({
+  "maxWidth": 220,
+});
+
+        
+            
+                var html_6059bb3e791c087d32ea6c907dc10df4 = $(`<div id="html_6059bb3e791c087d32ea6c907dc10df4" style="width: 100.0%; height: 100.0%;"><b>Tunisia</b><br>고수출·수출↓·소비↑<br>수출비중 변화 +1.1%p<br>민간소비 변화 +11.8%p</div>`)[0];
+                popup_b6c8cf32676e392281a619bef938c150.setContent(html_6059bb3e791c087d32ea6c907dc10df4);
+            
+        
+
+        circle_marker_4342376e662b5485cfeee53739c42f07.bindPopup(popup_b6c8cf32676e392281a619bef938c150)
+        ;
+
+        
+    
+    
+            var circle_marker_e3b708629c9f9d226040396e678633cf = L.circleMarker(
+                [39.7153, 32.3606],
+                {"bubblingMouseEvents": true, "color": "#3a9d5d", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#3a9d5d", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(map_301309964672725d1b90bb313cc5887d);
+        
+    
+        var popup_8d75c03a832edc53633bd98b015f748b = L.popup({
+  "maxWidth": 220,
+});
+
+        
+            
+                var html_2ce93470894ced65772107dbaaa102f2 = $(`<div id="html_2ce93470894ced65772107dbaaa102f2" style="width: 100.0%; height: 100.0%;"><b>Turkiye</b><br>저수출·수출↑·소비↓<br>수출비중 변화 +7.8%p<br>민간소비 변화 -8.7%p</div>`)[0];
+                popup_8d75c03a832edc53633bd98b015f748b.setContent(html_2ce93470894ced65772107dbaaa102f2);
+            
+        
+
+        circle_marker_e3b708629c9f9d226040396e678633cf.bindPopup(popup_8d75c03a832edc53633bd98b015f748b)
+        ;
+
+        
+    
+    
+            var circle_marker_923f6f53585ca7f1c185c03539a74a04 = L.circleMarker(
+                [-6.17486, 35.7382],
+                {"bubblingMouseEvents": true, "color": "#3a9d5d", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#3a9d5d", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(map_301309964672725d1b90bb313cc5887d);
+        
+    
+        var popup_2e8b9602c5625f0822b1e4dbe6922ff8 = L.popup({
+  "maxWidth": 220,
+});
+
+        
+            
+                var html_3dc383acaecb9358bdfe34ece1faccd2 = $(`<div id="html_3dc383acaecb9358bdfe34ece1faccd2" style="width: 100.0%; height: 100.0%;"><b>Tanzania</b><br>저수출·수출↑·소비↓<br>수출비중 변화 -0.3%p<br>민간소비 변화 -11.5%p</div>`)[0];
+                popup_2e8b9602c5625f0822b1e4dbe6922ff8.setContent(html_3dc383acaecb9358bdfe34ece1faccd2);
+            
+        
+
+        circle_marker_923f6f53585ca7f1c185c03539a74a04.bindPopup(popup_2e8b9602c5625f0822b1e4dbe6922ff8)
+        ;
+
+        
+    
+    
+            var circle_marker_77f8bdb2252e39e39b272b74891ce454 = L.circleMarker(
+                [0.314269, 32.5729],
+                {"bubblingMouseEvents": true, "color": "#9fb0c4", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#9fb0c4", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(map_301309964672725d1b90bb313cc5887d);
+        
+    
+        var popup_24e6eb750b3c09abd5d2feb631c34f3a = L.popup({
+  "maxWidth": 220,
+});
+
+        
+            
+                var html_c19995ef8ed950b6df9270cff2d2941a = $(`<div id="html_c19995ef8ed950b6df9270cff2d2941a" style="width: 100.0%; height: 100.0%;"><b>Uganda</b><br>저수출·수출유지·소비유지<br>수출비중 변화 +1.6%p<br>민간소비 변화 -5.3%p</div>`)[0];
+                popup_24e6eb750b3c09abd5d2feb631c34f3a.setContent(html_c19995ef8ed950b6df9270cff2d2941a);
+            
+        
+
+        circle_marker_77f8bdb2252e39e39b272b74891ce454.bindPopup(popup_24e6eb750b3c09abd5d2feb631c34f3a)
+        ;
+
+        
+    
+    
+            var circle_marker_7d1a65af14e6e6b2c32bdceca856e03b = L.circleMarker(
+                [50.4536, 30.5038],
+                {"bubblingMouseEvents": true, "color": "#e8833a", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#e8833a", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(map_301309964672725d1b90bb313cc5887d);
+        
+    
+        var popup_b1f4ee5d2edfcb8d6fd0a6e72e1989e6 = L.popup({
+  "maxWidth": 220,
+});
+
+        
+            
+                var html_ab6b47f273522634cbc04cfccd3305b5 = $(`<div id="html_ab6b47f273522634cbc04cfccd3305b5" style="width: 100.0%; height: 100.0%;"><b>Ukraine</b><br>고수출·수출↓·소비↑<br>수출비중 변화 -9.7%p<br>민간소비 변화 +10.0%p</div>`)[0];
+                popup_b1f4ee5d2edfcb8d6fd0a6e72e1989e6.setContent(html_ab6b47f273522634cbc04cfccd3305b5);
+            
+        
+
+        circle_marker_7d1a65af14e6e6b2c32bdceca856e03b.bindPopup(popup_b1f4ee5d2edfcb8d6fd0a6e72e1989e6)
+        ;
+
+        
+    
+    
+            var circle_marker_d3efd094192ccb0f459c945d64a6d6b7 = L.circleMarker(
+                [38.8895, -77.032],
+                {"bubblingMouseEvents": true, "color": "#9fb0c4", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#9fb0c4", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(map_301309964672725d1b90bb313cc5887d);
+        
+    
+        var popup_216a404078d4a0084cc0f7d1d962c3f4 = L.popup({
+  "maxWidth": 220,
+});
+
+        
+            
+                var html_4cc8a8af012457cdf1cafcfe1e48b7bb = $(`<div id="html_4cc8a8af012457cdf1cafcfe1e48b7bb" style="width: 100.0%; height: 100.0%;"><b>United States</b><br>저수출·수출유지·소비유지<br>수출비중 변화 +1.4%p<br>민간소비 변화 +0.4%p</div>`)[0];
+                popup_216a404078d4a0084cc0f7d1d962c3f4.setContent(html_4cc8a8af012457cdf1cafcfe1e48b7bb);
+            
+        
+
+        circle_marker_d3efd094192ccb0f459c945d64a6d6b7.bindPopup(popup_216a404078d4a0084cc0f7d1d962c3f4)
+        ;
+
+        
+    
+    
+            var circle_marker_89a2de7482aca272b0e8b232577f523f = L.circleMarker(
+                [41.3052, 69.269],
+                {"bubblingMouseEvents": true, "color": "#e8833a", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#e8833a", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(map_301309964672725d1b90bb313cc5887d);
+        
+    
+        var popup_969aa29e9164e80227fe1a3976544355 = L.popup({
+  "maxWidth": 220,
+});
+
+        
+            
+                var html_be70f39e6781e9289d1f1c7460fd0776 = $(`<div id="html_be70f39e6781e9289d1f1c7460fd0776" style="width: 100.0%; height: 100.0%;"><b>Uzbekistan</b><br>고수출·수출↓·소비↑<br>수출비중 변화 -14.6%p<br>민간소비 변화 +11.1%p</div>`)[0];
+                popup_969aa29e9164e80227fe1a3976544355.setContent(html_be70f39e6781e9289d1f1c7460fd0776);
+            
+        
+
+        circle_marker_89a2de7482aca272b0e8b232577f523f.bindPopup(popup_969aa29e9164e80227fe1a3976544355)
+        ;
+
+        
+    
+    
+            var circle_marker_0fe2c0183f2fbbc51f0e1548ac284c63 = L.circleMarker(
+                [21.0069, 105.825],
+                {"bubblingMouseEvents": true, "color": "#2a78b5", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2a78b5", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(map_301309964672725d1b90bb313cc5887d);
+        
+    
+        var popup_02da0bcb73054ff8b50447657bbe9595 = L.popup({
+  "maxWidth": 220,
+});
+
+        
+            
+                var html_faedc63069e4f3db6b6d76e7f16dc62b = $(`<div id="html_faedc63069e4f3db6b6d76e7f16dc62b" style="width: 100.0%; height: 100.0%;"><b>Viet Nam</b><br>고수출·수출↑·소비↓<br>수출비중 변화 +25.2%p<br>민간소비 변화 -9.5%p</div>`)[0];
+                popup_02da0bcb73054ff8b50447657bbe9595.setContent(html_faedc63069e4f3db6b6d76e7f16dc62b);
+            
+        
+
+        circle_marker_0fe2c0183f2fbbc51f0e1548ac284c63.bindPopup(popup_02da0bcb73054ff8b50447657bbe9595)
+        ;
+
+        
+    
+    
+            var circle_marker_88ea4cc2295ec5d008ce10342c9e0eea = L.circleMarker(
+                [-17.7404, 168.321],
+                {"bubblingMouseEvents": true, "color": "#e8833a", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#e8833a", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(map_301309964672725d1b90bb313cc5887d);
+        
+    
+        var popup_7d17d55f034d90a28a33195cbaca0f86 = L.popup({
+  "maxWidth": 220,
+});
+
+        
+            
+                var html_86c032998e440f5525e76040737a9ac4 = $(`<div id="html_86c032998e440f5525e76040737a9ac4" style="width: 100.0%; height: 100.0%;"><b>Vanuatu</b><br>고수출·수출↓·소비↑<br>수출비중 변화 -15.8%p<br>민간소비 변화 +17.8%p</div>`)[0];
+                popup_7d17d55f034d90a28a33195cbaca0f86.setContent(html_86c032998e440f5525e76040737a9ac4);
+            
+        
+
+        circle_marker_88ea4cc2295ec5d008ce10342c9e0eea.bindPopup(popup_7d17d55f034d90a28a33195cbaca0f86)
+        ;
+
+        
+    
+    
+            var circle_marker_8ce343f8298ecb9f67ab8885b5f6671f = L.circleMarker(
+                [-25.746, 28.1871],
+                {"bubblingMouseEvents": true, "color": "#9fb0c4", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#9fb0c4", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(map_301309964672725d1b90bb313cc5887d);
+        
+    
+        var popup_e2fbd9b10f817332961bf7d9490a41ff = L.popup({
+  "maxWidth": 220,
+});
+
+        
+            
+                var html_2f2a6ac7746d5229cea967662c9e1ffb = $(`<div id="html_2f2a6ac7746d5229cea967662c9e1ffb" style="width: 100.0%; height: 100.0%;"><b>South Africa</b><br>저수출·수출유지·소비유지<br>수출비중 변화 +4.0%p<br>민간소비 변화 -0.4%p</div>`)[0];
+                popup_e2fbd9b10f817332961bf7d9490a41ff.setContent(html_2f2a6ac7746d5229cea967662c9e1ffb);
+            
+        
+
+        circle_marker_8ce343f8298ecb9f67ab8885b5f6671f.bindPopup(popup_e2fbd9b10f817332961bf7d9490a41ff)
+        ;
+
+        
+    
+    
+            var circle_marker_5d7b876bd9ad5a3f225489f84258a6ef = L.circleMarker(
+                [-17.8312, 31.0672],
+                {"bubblingMouseEvents": true, "color": "#e8833a", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#e8833a", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(map_301309964672725d1b90bb313cc5887d);
+        
+    
+        var popup_48eca9f887d86c4c560e36cb6cc52234 = L.popup({
+  "maxWidth": 220,
+});
+
+        
+            
+                var html_64bbe647c69cd06ffd0e5a3abf7e4c99 = $(`<div id="html_64bbe647c69cd06ffd0e5a3abf7e4c99" style="width: 100.0%; height: 100.0%;"><b>Zimbabwe</b><br>고수출·수출↓·소비↑<br>수출비중 변화 -15.5%p<br>민간소비 변화 +0.9%p</div>`)[0];
+                popup_48eca9f887d86c4c560e36cb6cc52234.setContent(html_64bbe647c69cd06ffd0e5a3abf7e4c99);
+            
+        
+
+        circle_marker_5d7b876bd9ad5a3f225489f84258a6ef.bindPopup(popup_48eca9f887d86c4c560e36cb6cc52234)
+        ;
+
+        
+    
+</script>
+</html>

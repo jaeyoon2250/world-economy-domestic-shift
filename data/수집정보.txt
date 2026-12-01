@@ -1,0 +1,11 @@
+수집일: 2026-11-18
+출처: World Bank, World Development Indicators
+API: https://api.worldbank.org/v2/country/all/indicator/<지표코드>?date=2000:2023
+  - NE.EXP.GNFS.ZS: 수출비중
+  - NE.IMP.GNFS.ZS: 수입비중
+  - NE.CON.PRVT.ZS: 민간소비비중
+  - NE.GDI.TOTL.ZS: 투자비중
+  - NY.GDP.PCAP.CD: 1인당GDP
+  - NY.GDP.MKTP.CD: GDP
+  - TX.VAL.FUEL.ZS.UN: 연료수출비중
+  - TX.VAL.MMTL.ZS.UN: 광물수출비중

@@ -1,0 +1,11 @@
+[실행 순서] VS Code에서 파일을 열고 실행 버튼(▶)을 누르면 됩니다.
+  1. 01_데이터수집.py   → data/raw_*.csv, data/수집정보.txt  (인터넷 필요, 2~3분)
+  2. 02_전처리.py       → data/clean_패널.csv, data/clean_국가요약.csv
+  3. 03_탐색시각화.py   → 그림/그림1~5
+  4. 04_심화분석.py     → 그림/그림6~8, data/결과_*.csv
+  5. 05_추가분석.py     → 그림/그림9~12, data/결과_추가검정.csv 등 (04 다음에 실행)
+
+[필요 라이브러리] 없는 것이 있으면 터미널에서 한 번만:
+  pip install pandas matplotlib seaborn scipy scikit-learn folium
+
+공통설정.py 는 2~5번이 함께 쓰는 설정 파일이라 직접 실행하지 않습니다.
